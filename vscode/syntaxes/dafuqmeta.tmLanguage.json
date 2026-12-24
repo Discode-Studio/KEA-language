@@ -1,0 +1,89 @@
+{
+    "name": "DAFUQMETA",
+    "scopeName": "source.dafuqmeta",
+    "patterns": [
+        {
+            "include": "#file-markers"
+        },
+        {
+            "include": "#strings"
+        },
+        {
+            "include": "#keywords"
+        },
+        {
+            "include": "#numbers"
+        },
+        {
+            "include": "#keys"
+        },
+        {
+            "include": "#punctuation"
+        }
+    ],
+    "repository": {
+        "file-markers": {
+            "patterns": [
+                {
+                    "name": "keyword.control.dafuqmeta",
+                    "match": "\\b_FILE_(?:START|END)_\\b"
+                }
+            ]
+        },
+        "strings": {
+            "name": "string.quoted.double.dafuqmeta",
+            "begin": "\"",
+            "end": "\"",
+            "patterns": [
+                {
+                    "name": "constant.character.escape.dafuqmeta",
+                    "match": "\\\\."
+                }
+            ]
+        },
+        "keywords": {
+            "patterns": [
+                {
+                    "name": "constant.language.dafuqmeta",
+                    "match": "\\b(?:True|False)\\b"
+                }
+            ]
+        },
+        "numbers": {
+            "patterns": [
+                {
+                    "name": "constant.numeric.dafuqmeta",
+                    "match": "(?<![\\w.])-?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?"
+                }
+            ]
+        },
+        "keys": {
+            "patterns": [
+                {
+                    "name": "entity.name.tag.dafuqmeta",
+                    "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*:)"
+                }
+            ]
+        },
+        "punctuation": {
+            "patterns": [
+                {
+                    "name": "punctuation.separator.key-value.dafuqmeta",
+                    "match": ":"
+                },
+                {
+                    "name": "punctuation.separator.dafuqmeta",
+                    "match": ";"
+                },
+                {
+                    "name": "keyword.operator.dafuqmeta",
+                    "match": "==|&"
+                },
+                {
+                    "name": "punctuation.section.braces.dafuqmeta",
+                    "match": "\\{|\\}|\\[|\\]|\\(|\\)"
+                }
+            ]
+        }
+    }
+}

@@ -1,9 +1,12 @@
 {
     "name": "kea-language",
     "displayName": "KEA Language",
-    "description": "Syntax highlighting and language support for KEA files. KeaFile is the official library for KeamsOS, this extension work for the following file extensions: .kea, .keafile, .keams, .keaos",
-    "version": "0.1.0",
-    "publisher": "discodestudio",
+    "description": "Syntax highlighting and language support for KEA and DAFUQMETA files.",
+    "version": "0.1.7",
+    "publisher": "veyloragroup",
+    "author": "Veylora Group",
+    "license": "SEE LICENSE IN LICENCE",
+    "icon": "./icon.png",
     "engines": {
         "vscode": "^1.90.0"
     },
@@ -27,6 +30,17 @@
                     ".keaos"
                 ],
                 "configuration": "./language-configuration.json"
+            },
+            {
+                "id": "dafuqmeta",
+                "aliases": [
+                    "DAFUQMETA",
+                    "dafuqmeta"
+                ],
+                "extensions": [
+                    ".dafuqmeta"
+                ],
+                "configuration": "./dafuqmeta-language-configuration.json"
             }
         ],
         "grammars": [
@@ -34,6 +48,18 @@
                 "language": "kea",
                 "scopeName": "source.kea",
                 "path": "./syntaxes/kea.tmLanguage.json"
+            },
+            {
+                "language": "dafuqmeta",
+                "scopeName": "source.dafuqmeta",
+                "path": "./syntaxes/dafuqmeta.tmLanguage.json"
+            }
+        ],
+        "iconThemes": [
+            {
+                "id": "kea-seti-icons",
+                "label": "Seti + KEA File Icons",
+                "path": "./fileicons/kea-seti-icon-theme.json"
             }
         ]
     }

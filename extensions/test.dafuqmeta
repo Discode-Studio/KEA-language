@@ -1,0 +1,8 @@
+_FILE_START_
+Name: "Test File",
+Description: "This is a test DAFUQMETA file for demonstration purposes.",
+Version: "0.1.0",
+
+Purpose: ".dafuqmeta",
+ExtensionForThisFile: ".dafuqmeta",
+_FILE_END_
