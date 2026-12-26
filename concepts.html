@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concepts — KEA Language</title>
+  <meta name="description" content="Explore early ideas and concepts being considered for the KEA project.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="canonical" href="https://kea.rucc.be/concepts.html">
+  <link rel="icon" href="website%20assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="website%20assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="website%20assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="website%20assets/favicon/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KEA">
+  <meta property="og:title" content="Concepts — KEA Language">
+  <meta property="og:description" content="Early ideas for the KEA project, shared for exploration and discussion.">
+  <meta property="og:url" content="https://kea.rucc.be/concepts.html">
+  <meta property="og:image" content="https://kea.rucc.be/website%20assets/icons/kea-icon.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="website%20assets/css/index.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="KEA home">
+        <img src="website%20assets/icons/kea-icon.png" alt="" width="42" height="42">
+        <span><strong>KEA</strong><small>Keyfront Electronic Arpeture</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="keastudio.html">KEA Studio</a><a href="products.html">Products</a>
+        <a href="about.html">KEA extension</a>
+        <a href="dafuqmeta.html">DAFUQMETA</a>
+        <a href="concepts.html" aria-current="page">Concepts</a>
+        <a href="tutorial/keafile.html">Tutorials</a>
+        <a href="veylora.html">Veylora</a>
+        <a href="qna.html">Q&amp;A</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero page-hero-short">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Ideas in progress</p>
+        <h1>Concepts, not commitments.</h1>
+        <p class="hero-lede">A place to share ideas we are thinking about for KEA. Concepts here are not supported features, a roadmap, or a promise that we will build them.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Under consideration</p>
+          <h2>KEA-powered HTML templates</h2>
+          <p>We have been exploring whether KEA could help describe data for HTML pages without making the source format harder to use.</p>
+        </div>
+        <div class="card-grid two-up">
+          <article class="feature-card">
+            <p class="card-kicker">Possible direction</p>
+            <h3>A KEA front matter with an HTML template</h3>
+            <p>A possible <code>.kea.html</code> source could pair KEA data at the top with an HTML template below, then generate ordinary HTML during a build.</p>
+            <p>This is only an idea. There is no parser, compiler, or working format, and we have not decided whether the concept is useful enough to pursue.</p>
+          </article>
+          <article class="feature-card">
+            <p class="card-kicker">Open questions</p>
+            <h3>Would the extra toolchain be worth it?</h3>
+            <p>Before building anything, we would need a clear use case and answers to questions such as:</p>
+            <ul>
+              <li>What would this make easier than ordinary HTML or existing site tools?</li>
+              <li>Should text helpers live in the build tool or in optional JavaScript files?</li>
+              <li>How should values be escaped and build errors reported?</li>
+              <li>Can the syntax stay small and predictable?</li>
+            </ul>
+          </article>
+        </div>
+        <p class="install-alternative">This page records an idea for discussion. It does not describe an available KEA feature.</p>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="nodejs-electron">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Another idea to explore</p>
+          <h2>A possible JavaScript edition of KEA Studio.</h2>
+          <p>We could consider building a future KEA Studio edition with JavaScript, but the approach and usefulness still need to be discussed.</p>
+        </div>
+        <div class="card-grid two-up">
+          <article class="feature-card">
+            <p class="card-kicker">Possible direction</p>
+            <h3>Node.js, Electron, or both?</h3>
+            <p>A Node.js version could provide a command-line tool or a reusable library. Electron could package a JavaScript interface as a desktop application. These are possibilities to compare, not planned releases.</p>
+            <p>The current browser demo is a small, standalone page; its parser is not yet a reusable Node.js package.</p>
+          </article>
+          <article class="feature-card">
+            <p class="card-kicker">Open questions</p>
+            <h3>Would another edition be worth maintaining?</h3>
+            <ul>
+              <li>What would it do better than the existing Python and Rust editions?</li>
+              <li>Would users need a command-line tool, a desktop app, or both?</li>
+              <li>Could the browser demo's parser become a shared JavaScript module?</li>
+              <li>Would the extra packaging and maintenance effort be justified?</li>
+            </ul>
+            <p>No implementation, release decision, or timeline has been set.</p>
+          </article>
+        </div>
+        <p class="install-alternative">This is an early concept for consideration, not a commitment or an available product.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand brand-footer" href="index.html">
+        <img src="website%20assets/icons/kea-icon.png" alt="" width="38" height="38">
+        <span><strong>KEA</strong><small>Keyfront Electronic Arpeture</small></span>
+      </a>
+      <p>Ideas being considered for the KEA project.</p>
+      <div class="footer-links">
+        <a href="tutorial/keafile.html">KEA tutorial</a>
+        <a href="tutorial/dafuqmeta.html">DAFUQMETA tutorial</a>
+        <a href="sitemap.xhtml">Sitemap</a>
+        <a href="https://github.com/Discode-Studio/KEA-language" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+    <div class="container footer-bottom"><span>© KEA Language project · © 2027 Veylora Group · © 2027 Signabroam</span><span>Made for people who like readable files.</span></div>
+    <div class="container footer-infrastructure" aria-label="Domain and hosting providers">
+      <span>Infrastructure</span>
+      <a class="footer-provider" href="https://www.ovhcloud.com/" target="_blank" rel="noopener noreferrer"><img src="website%20assets/icons/ovh.png" alt="" width="30" height="30">Domain registered with OVHcloud</a>
+      <a class="footer-provider" href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer"><img src="website%20assets/icons/cloudflare.webp" alt="" width="30" height="30">DNS &amp; CDN by Cloudflare</a>
+      <a class="footer-provider" href="https://pages.github.com/" target="_blank" rel="noopener noreferrer"><img src="website%20assets/icons/Github.png" alt="" width="30" height="30">Website hosted on GitHub Pages</a>
+    </div>
+  </footer>
+</body>
+</html>

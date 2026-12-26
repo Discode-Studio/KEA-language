@@ -1,8 +1,24 @@
+<div align="center">
+
+# Keyfront Electronic Arpeture
+
+[![Base format](https://img.shields.io/badge/Base_format-JSON-ff7a00?style=for-the-badge&logo=json&logoColor=white)](https://www.json.org/json-en.html)
+[![KEA](https://img.shields.io/badge/KEA-Language-0B1F3A?style=for-the-badge&logo=KEA&logoColor=white)](#kea-syntax)
+[![KeaStudio](https://img.shields.io/badge/KeaStudio-Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![KeaStudio Emiria](https://img.shields.io/badge/KeaStudio_Emiria-Rust-000000?style=for-the-badge&logo=rust&logoColor=white)](https://rust-lang.org/)
+[![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?style=for-the-badge&logo=Windows&logoColor=white)](https://www.microsoft.com/en-us/windows)
+[![Domain](https://img.shields.io/badge/Domain_by-OVH-23008B?style=for-the-badge&logo=OVH&logoColor=white)](https://ovhcloud.com)
+[![Host](https://img.shields.io/badge/Website_host-Cloudflare-orange?style=for-the-badge&logo=Cloudflare&logoColor=white)](https://ovhcloud.com)
+
+</div>
+
 # KEA Syntax
 
 KEA is a structured data format designed to remain simple and readable while providing additional syntax and built-in functions.
 
-KEA files use the `.kea` extension.
+KEA files use the `.kea, .keams, .keaos, .keafile` extensions. (also take the `.dafuqmeta` extension, see the [.dafuqmeta support page](https://github.com/Discode-Studio/KEA-language/blob/main/support.dafuqmeta/README.md) or at [https://kea.rucc.be/dafuqmeta](https://kea.rucc.be/dafuqmeta.html).)
+
+About KEA can be found on the website at [https://kea.rucc.be](https://kea.rucc.be/) and on the qna page at [https://kea.rucc.be/qna](https://kea.rucc.be/qna.html)
 
 ---
 
@@ -30,7 +46,7 @@ _END_
 
 The general structure is:
 
-```text
+```kea
 [keafile]
 
 _ENTRY_
@@ -129,7 +145,7 @@ count: 42
 
 The general syntax is:
 
-```text
+```kea
 key: value
 ```
 

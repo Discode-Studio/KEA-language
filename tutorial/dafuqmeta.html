@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAFUQMETA Tutorial — Syntax and examples</title>
+  <meta name="description" content="Learn DAFUQMETA file markers, values, arrays, objects, nested data and formatting with practical examples.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="canonical" href="https://kea.rucc.be/tutorial/dafuqmeta.html">
+  <link rel="icon" href="../website%20assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../website%20assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../website%20assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../website%20assets/favicon/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KEA">
+  <meta property="og:title" content="DAFUQMETA Tutorial — Syntax and examples">
+  <meta property="og:description" content="A practical guide to DAFUQMETA syntax, based on the project support documentation.">
+  <meta property="og:url" content="https://kea.rucc.be/tutorial/dafuqmeta.html">
+  <meta property="og:image" content="https://kea.rucc.be/website%20assets/icons/kea-icon.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../website%20assets/css/index.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="KEA home"><img src="../website%20assets/icons/kea-icon.png" alt="" width="42" height="42"><span><strong>KEA</strong><small>Keyfront Electronic Arpeture</small></span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../keastudio.html">KEA Studio</a><a href="../products.html">Products</a><a href="../about.html">KEA extension</a><a href="../dafuqmeta.html">DAFUQMETA</a><a href="../concepts.html">Concepts</a><a href="keafile.html" aria-current="page">Tutorials</a><a href="../veylora.html">Veylora</a><a href="../qna.html">Q&amp;A</a></nav>
+  </div></header>
+  <main id="main-content">
+    <section class="page-hero page-hero-short"><div class="container tutorial-hero">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> DAFUQMETA format guide</p><h1>Make metadata easy to read.</h1><p class="hero-lede">Learn the document markers, value types and nested structures in DAFUQMETA, following the topics in the project support guide.</p>
+      <div class="button-row"><a class="button button-primary" href="https://github.com/Discode-Studio/KEA-language/blob/main/support.dafuqmeta/README.md" target="_blank" rel="noopener noreferrer">Open the source guide <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="keafile.html">Go to the KEA guide <span aria-hidden="true">→</span></a><a class="button button-quiet" href="javascript.html">JavaScript guide</a><a class="button button-quiet" href="../concepts.html">Explore project concepts <span aria-hidden="true">→</span></a></div>
+    </div></section>
+    <div class="container tutorial-layout">
+      <aside class="tutorial-nav" aria-label="On this page"><strong>On this page</strong><a href="#structure">Document structure</a><a href="#values">Keys &amp; values</a><a href="#containers">Objects &amp; arrays</a><a href="#nested">Nested data</a><a href="#text-paths">Text, URLs &amp; paths</a><a href="#examples">Examples</a><a href="#vscode">VS Code support</a></aside>
+      <article class="tutorial-content markdown-content">
+<h2 id="dafuqmeta-syntax">DAFUQMETA Syntax</h2>
+<p>DAFUQMETA is a lightweight metadata and configuration format designed to remain simple, readable, and flexible.</p>
+<p>DAFUQMETA files use the <code>.dafuqmeta</code> extension.</p>
+<p>The format can represent metadata, configuration values, lists, nested structures, and free-form text.</p>
+<hr>
+<h2 id="structure">1. File Structure</h2>
+<p>Every DAFUQMETA file starts with:</p>
+<pre><code class="language-dafuqmeta">_FILE_START_</code></pre>
+<p>and ends with:</p>
+<pre><code class="language-dafuqmeta">_FILE_END_</code></pre>
+<p>A basic DAFUQMETA document has the following structure:</p>
+<pre><code class="language-text">_FILE_START_
+
+document content
+
+_FILE_END_</code></pre>
+<p>For example:</p>
+<pre><code class="language-dafuqmeta">_FILE_START_
+
+(
+    Name: &quot;Example&quot;;
+    Version: &quot;1.0&quot;;
+)
+
+_FILE_END_</code></pre>
+<p>The <code>_FILE_START_</code> and <code>_FILE_END_</code> markers define the boundaries of the file.</p>
+<hr>
+<h2 id="2-file-markers">2. File Markers</h2>
+<h2 id="2-1-file-start">2.1 <code>_FILE_START_</code></h2>
+<p><code>_FILE_START_</code> marks the beginning of a DAFUQMETA document.</p>
+<pre><code class="language-dafuqmeta">_FILE_START_</code></pre>
+<p>It is normally placed at the beginning of the file.</p>
+<hr>
+<h2 id="2-2-file-end">2.2 <code>_FILE_END_</code></h2>
+<p><code>_FILE_END_</code> marks the end of a DAFUQMETA document.</p>
+<pre><code class="language-dafuqmeta">_FILE_END_</code></pre>
+<p>It is normally placed after the document content.</p>
+<hr>
+<h2 id="values">3. Keys</h2>
+<p>DAFUQMETA uses keys to identify values.</p>
+<p>A key is followed by a colon:</p>
+<pre><code class="language-dafuqmeta">Name: &quot;Example&quot;;
+Version: &quot;1.0&quot;;
+Enabled: True;</code></pre>
+<p>The general syntax is:</p>
+<pre><code class="language-text">Key: Value</code></pre>
+<p>Examples of generic keys include:</p>
+<pre><code class="language-dafuqmeta">Name
+Version
+Description
+Enabled
+Identifier
+Path
+URL
+Count</code></pre>
+<p>Keys may also contain characters such as underscores:</p>
+<pre><code class="language-dafuqmeta">Profile_Name: &quot;Example&quot;;
+File_Path: &quot;/example/file.txt&quot;;</code></pre>
+<hr>
+<h2 id="4-key-value-separator">4. Key-Value Separator</h2>
+<p>The <code>:</code> character separates a key from its value.</p>
+<pre><code class="language-dafuqmeta">Name: &quot;Example&quot;;
+Version: &quot;1.0&quot;;
+Count: 42;</code></pre>
+<p>The general form is:</p>
+<pre><code class="language-text">key: value</code></pre>
+<hr>
+<h2 id="5-separators">5. Separators</h2>
+<p>The semicolon (<code>;</code>) is used to separate properties.</p>
+<pre><code class="language-dafuqmeta">(
+    Name: &quot;Example&quot;;
+    Version: &quot;1.0&quot;;
+    Enabled: True;
+)</code></pre>
+<p>The same syntax can be used inside nested structures:</p>
+<pre><code class="language-dafuqmeta">{
+    Name: &quot;Example&quot;;
+    Version: &quot;1.0&quot;;
+}</code></pre>
+<hr>
+<h2 id="6-strings">6. Strings</h2>
+<p>Strings are enclosed in double quotes.</p>
+<pre><code class="language-dafuqmeta">Name: &quot;Example&quot;;
+Description: &quot;This is an example&quot;;
+Version: &quot;1.0&quot;;</code></pre>
+<p>Strings can contain spaces:</p>
+<pre><code class="language-dafuqmeta">Title: &quot;An example title&quot;;</code></pre>
+<p>They can also contain various special characters:</p>
+<pre><code class="language-dafuqmeta">Message: &quot;Hello, world!&quot;;</code></pre>
+<hr>
+<h2 id="7-empty-strings">7. Empty Strings</h2>
+<p>An empty string is represented using two double quotes:</p>
+<pre><code class="language-dafuqmeta">Description: &quot;&quot;;</code></pre>
+<p>This represents a string containing no characters.</p>
+<hr>
+<h2 id="8-boolean-values">8. Boolean Values</h2>
+<p>Boolean values can be represented using:</p>
+<pre><code class="language-dafuqmeta">True</code></pre>
+<p>and:</p>
+<pre><code class="language-dafuqmeta">False</code></pre>
+<p>For example:</p>
+<pre><code class="language-dafuqmeta">Enabled: True;
+Debug: False;</code></pre>
+<p>Boolean values are written without quotation marks.</p>
+<hr>
+<h2 id="9-numeric-values">9. Numeric Values</h2>
+<p>Numbers can be written directly as values.</p>
+<p>For example:</p>
+<pre><code class="language-dafuqmeta">Count: 42;
+Views: 100;
+Offset: 0;</code></pre>
+<p>A numeric value differs syntactically from a string:</p>
+<pre><code class="language-dafuqmeta">Count: 42;</code></pre>
+<p>versus:</p>
+<pre><code class="language-dafuqmeta">Count: &quot;42&quot;;</code></pre>
+<p>The first contains a numeric literal, while the second contains a string.</p>
+<hr>
+<h2 id="containers">10. Objects</h2>
+<p>Curly braces (<code>{}</code>) can be used to group structured data.</p>
+<p>Example:</p>
+<pre><code class="language-dafuqmeta">{
+    Name: &quot;Example&quot;;
+    Version: &quot;1.0&quot;;
+    Enabled: True;
+}</code></pre>
+<p>An object can contain multiple key-value pairs:</p>
+<pre><code class="language-dafuqmeta">{
+    ID: &quot;12345&quot;;
+    Name: &quot;Example&quot;;
+    Count: 10;
+}</code></pre>
+<p>Objects can also be assigned to keys:</p>
+<pre><code class="language-dafuqmeta">Configuration: {
+    Name: &quot;Example&quot;;
+    Version: &quot;1.0&quot;;
+    Enabled: True;
+};</code></pre>
+<hr>
+<h2 id="11-parenthesized-structures">11. Parenthesized Structures</h2>
+<p>Parentheses (<code>()</code>) can be used as a container for a group of properties.</p>
+<p>Example:</p>
+<pre><code class="language-dafuqmeta">_FILE_START_
+
+(
+    Name: &quot;Example&quot;;
+    Version: &quot;1.0&quot;;
+    Enabled: True;
+)
+
+_FILE_END_</code></pre>
+<p>A parenthesized structure may contain multiple key-value pairs:</p>
+<pre><code class="language-dafuqmeta">(
+    Name: &quot;Example&quot;;
+    Version: &quot;1.0&quot;;
+    Description: &quot;Example data&quot;;
+)</code></pre>
+<p>Parenthesized structures can also contain nested structures.</p>
+<hr>
+<h2 id="12-arrays">12. Arrays</h2>
+<p>Square brackets (<code>[]</code>) are used for list-like structures.</p>
+<p>Example:</p>
+<pre><code class="language-dafuqmeta">Values: [
+    &quot;One&quot;;
+    &quot;Two&quot;;
+    &quot;Three&quot;;
+];</code></pre>
+<p>An array can contain multiple values.</p>
+<p>For example:</p>
+<pre><code class="language-dafuqmeta">Numbers: [
+    1;
+    2;
+    3;
+];</code></pre>
+<p>Arrays can also contain structured values:</p>
+<pre><code class="language-dafuqmeta">Items: [
+    {
+        ID: &quot;001&quot;;
+        Name: &quot;First&quot;;
+    };
+
+    {
+        ID: &quot;002&quot;;
+        Name: &quot;Second&quot;;
+    };
+];</code></pre>
+<hr>
+<h2 id="13-empty-arrays">13. Empty Arrays</h2>
+<p>An empty array can be represented as:</p>
+<pre><code class="language-dafuqmeta">Items: [
+
+];</code></pre>
+<p>This can be used when a field exists but currently contains no elements.</p>
+<hr>
+<h2 id="nested">14. Nested Structures</h2>
+<p>DAFUQMETA supports nested structures.</p>
+<p>For example:</p>
+<pre><code class="language-dafuqmeta">Application: {
+    Name: &quot;Example&quot;;
+    Version: &quot;1.0&quot;;
+    Settings: {
+        Enabled: True;
+        Debug: False;
+    };
+};</code></pre>
+<p>Arrays can also contain nested structures:</p>
+<pre><code class="language-dafuqmeta">Items: [
+    {
+        Name: &quot;First&quot;;
+        Settings: {
+            Enabled: True;
+        };
+    };
+
+    {
+        Name: &quot;Second&quot;;
+        Settings: {
+            Enabled: False;
+        };
+    };
+];</code></pre>
+<hr>
+<h2 id="15-arrays-of-structured-data">15. Arrays of Structured Data</h2>
+<p>A list can contain multiple structured entries.</p>
+<pre><code class="language-dafuqmeta">Users: [
+    {
+        ID: &quot;001&quot;;
+        Name: &quot;User One&quot;;
+    };
+
+    {
+        ID: &quot;002&quot;;
+        Name: &quot;User Two&quot;;
+    };
+
+    {
+        ID: &quot;003&quot;;
+        Name: &quot;User Three&quot;;
+    };
+];</code></pre>
+<p>This makes arrays useful for storing collections of metadata.</p>
+<hr>
+<h2 id="text-paths">16. Free-Form Text</h2>
+<p>DAFUQMETA can also contain text that is not necessarily represented as a conventional quoted string.</p>
+<p>For example:</p>
+<pre><code class="language-dafuqmeta">Description: [
+    This is an example description.
+    It can contain multiple lines.
+    Additional information can be placed here.
+];</code></pre>
+<p>This can be useful for long descriptions, notes, documentation, or other human-readable metadata.</p>
+<p>The exact parsing behavior of free-form text depends on the implementation.</p>
+<hr>
+<h2 id="17-urls">17. URLs</h2>
+<p>URLs can be stored as strings:</p>
+<pre><code class="language-dafuqmeta">Website: &quot;https://example.com/&quot;;</code></pre>
+<p>They may also appear inside free-form text:</p>
+<pre><code class="language-dafuqmeta">Description: [
+    Website:
+    https://example.com/
+];</code></pre>
+<hr>
+<h2 id="18-file-paths">18. File Paths</h2>
+<p>File paths can be stored as strings.</p>
+<p>For example:</p>
+<pre><code class="language-dafuqmeta">Path: &quot;/example/assets/image.png&quot;;</code></pre>
+<p>A path containing spaces can also be represented:</p>
+<pre><code class="language-dafuqmeta">Path: &quot;/example/assets/my image.png&quot;;</code></pre>
+<p>Windows-style paths can similarly be stored as strings:</p>
+<pre><code class="language-dafuqmeta">Path: &quot;C:/Example/Assets/Image.png&quot;;</code></pre>
+<hr>
+<h2 id="19-nested-arrays">19. Nested Arrays</h2>
+<p>Arrays can contain other arrays.</p>
+<pre><code class="language-dafuqmeta">Values: [
+    [
+        &quot;A&quot;;
+        &quot;B&quot;;
+    ];
+
+    [
+        &quot;C&quot;;
+        &quot;D&quot;;
+    ];
+];</code></pre>
+<p>This allows multidimensional or grouped data to be represented.</p>
+<hr>
+<h2 id="20-nested-objects">20. Nested Objects</h2>
+<p>Objects can contain other objects.</p>
+<pre><code class="language-dafuqmeta">Configuration: {
+    Application: {
+        Name: &quot;Example&quot;;
+        Version: &quot;1.0&quot;;
+    };
+
+    Settings: {
+        Enabled: True;
+        Debug: False;
+    };
+};</code></pre>
+<hr>
+<h2 id="21-mixed-structures">21. Mixed Structures</h2>
+<p>Arrays and objects can be combined.</p>
+<p>For example:</p>
+<pre><code class="language-dafuqmeta">Application: {
+    Name: &quot;Example&quot;;
+
+    Modules: [
+        {
+            Name: &quot;Module A&quot;;
+            Enabled: True;
+        };
+
+        {
+            Name: &quot;Module B&quot;;
+            Enabled: False;
+        };
+    ];
+};</code></pre>
+<p>This allows more complex metadata structures to be represented.</p>
+<hr>
+<h2 id="22-multiple-properties-on-a-line">22. Multiple Properties on a Line</h2>
+<p>Multiple properties can appear on the same line when separated correctly.</p>
+<p>For example:</p>
+<pre><code class="language-dafuqmeta">Name: &quot;Example&quot;; Version: &quot;1.0&quot;; Enabled: True;</code></pre>
+<p>The same information can be formatted across multiple lines:</p>
+<pre><code class="language-dafuqmeta">Name: &quot;Example&quot;;
+Version: &quot;1.0&quot;;
+Enabled: True;</code></pre>
+<p>Whitespace and line breaks can therefore be used to improve readability.</p>
+<hr>
+<h2 id="23-whitespace-and-formatting">23. Whitespace and Formatting</h2>
+<p>DAFUQMETA examples can be formatted with indentation and line breaks.</p>
+<p>For example:</p>
+<pre><code class="language-dafuqmeta">Application: {
+    Name: &quot;Example&quot;;
+    Version: &quot;1.0&quot;;
+
+    Settings: {
+        Enabled: True;
+        Debug: False;
+    };
+};</code></pre>
+<p>The indentation is primarily intended for human readability.</p>
+<p>A compact representation can also be used:</p>
+<pre><code class="language-dafuqmeta">Application: { Name: &quot;Example&quot;; Version: &quot;1.0&quot;; Enabled: True; };</code></pre>
+<hr>
+<h2 id="examples">24. Metadata Example</h2>
+<p>A simple metadata document could look like:</p>
+<pre><code class="language-dafuqmeta">_FILE_START_
+{
+    ID: &quot;123456&quot;;
+    Title: &quot;Example title&quot;;
+    Description: &quot;&quot;;
+    Date: &quot;01/01/2026&quot;;
+    Count: 42;
+    Enabled: True;
+    Tags: [
+        &quot;Example&quot;;
+        &quot;Test&quot;;
+        &quot;Metadata&quot;;
+    ];
+}
+_FILE_END_</code></pre>
+<p>All values in this example are fictional.</p>
+<hr>
+<h2 id="25-configuration-example">25. Configuration Example</h2>
+<p>DAFUQMETA can also represent configuration data:</p>
+<pre><code class="language-dafuqmeta">_FILE_START_
+(
+    Format: &quot;Example&quot;;
+    Version: &quot;1.0&quot;;
+    Settings: {
+        Enabled: True;
+        Debug: False;
+        Path: &quot;/example/data&quot;;
+    };
+)
+_FILE_END_</code></pre>
+<hr>
+<h2 id="26-structured-collection-example">26. Structured Collection Example</h2>
+<p>A larger collection can be represented using nested structures:</p>
+<pre><code class="language-dafuqmeta">_FILE_START_
+(
+    Items: [
+        {
+            ID: &quot;001&quot;;
+            Name: &quot;Item One&quot;;
+            Enabled: True;
+        };
+
+        {
+            ID: &quot;002&quot;;
+            Name: &quot;Item Two&quot;;
+            Enabled: False;
+        };
+
+        {
+            ID: &quot;003&quot;;
+            Name: &quot;Item Three&quot;;
+            Enabled: True;
+        };
+    ];
+)
+_FILE_END_</code></pre>
+<hr>
+<h2 id="27-minimal-dafuqmeta-file">27. Minimal DAFUQMETA File</h2>
+<p>The minimal file structure is:</p>
+<pre><code class="language-dafuqmeta">_FILE_START_
+
+_FILE_END_</code></pre>
+<p>A minimal file containing a parenthesized structure is:</p>
+<pre><code class="language-dafuqmeta">_FILE_START_
+
+(
+
+)
+
+_FILE_END_</code></pre>
+<hr>
+<h2 id="28-complete-example">28. Complete Example</h2>
+<p>A complete generic DAFUQMETA document can combine strings, numbers, booleans, arrays, objects, and nested structures:</p>
+<pre><code class="language-dafuqmeta">_FILE_START_
+
+(
+    Name: &quot;Example Application&quot;;
+    Version: &quot;1.0.0&quot;;
+    Enabled: True;
+
+    Description: [
+        This is a generic example.
+        No real-world metadata is used here.
+    ];
+
+    Configuration: {
+        Debug: False;
+        Path: &quot;/example/data&quot;;
+
+        Options: [
+            &quot;Option A&quot;;
+            &quot;Option B&quot;;
+            &quot;Option C&quot;;
+        ];
+    };
+
+    Items: [
+        {
+            ID: &quot;001&quot;;
+            Name: &quot;First Item&quot;;
+            Count: 10;
+        };
+
+        {
+            ID: &quot;002&quot;;
+            Name: &quot;Second Item&quot;;
+            Count: 20;
+        };
+    ];
+)
+
+_FILE_END_</code></pre>
+<hr>
+<h2 id="29-syntax-overview">29. Syntax Overview</h2>
+<table><thead><tr><th>Syntax</th><th>Description</th></tr></thead><tbody><tr><td><code>_FILE_START_</code></td><td>Starts a DAFUQMETA file</td></tr><tr><td><code>_FILE_END_</code></td><td>Ends a DAFUQMETA file</td></tr><tr><td><code>:</code></td><td>Separates a key from a value</td></tr><tr><td><code>;</code></td><td>Separates properties or values</td></tr><tr><td><code>&quot;</code></td><td>String delimiter</td></tr><tr><td><code>()</code></td><td>Parenthesized structure</td></tr><tr><td><code>[]</code></td><td>Array / list-like structure</td></tr><tr><td><code>{}</code></td><td>Object / structured data</td></tr><tr><td><code>True</code></td><td>Boolean true</td></tr><tr><td><code>False</code></td><td>Boolean false</td></tr><tr><td><code>&quot;&quot;</code></td><td>Empty string</td></tr><tr><td><code>123</code></td><td>Numeric value</td></tr><tr><td><code>==</code></td><td>Comparison operator, where supported</td></tr><tr><td><code>&amp;</code></td><td>Expression separator, where supported</td></tr></tbody></table>
+<hr>
+<h2 id="30-file-extension">30. File Extension</h2>
+<p>DAFUQMETA files use:</p>
+<pre><code class="language-text">.dafuqmeta</code></pre>
+<p>Examples:</p>
+<pre><code class="language-text">metadata.dafuqmeta
+config.dafuqmeta
+video.dafuqmeta
+channel.dafuqmeta</code></pre>
+<p>The <code>_FILE_START_</code> and <code>_FILE_END_</code> markers define the DAFUQMETA document structure.</p>
+<hr>
+<h2 id="vscode">31. VS Code Integration</h2>
+<p>A DAFUQMETA project can provide a VS Code language configuration for <code>.dafuqmeta</code> files.</p>
+<p>For example, a project may contain:</p>
+<pre><code class="language-text">.vscode/
+└── settings.json</code></pre>
+<p>The VS Code configuration can associate <code>.dafuqmeta</code> files with a custom language definition.</p>
+<p>Syntax highlighting, autocomplete, formatting, and validation depend on the language configuration or extension used by the project.</p>
+<hr>
+<h2 id="32-design-philosophy">32. Design Philosophy</h2>
+<p>DAFUQMETA is designed to be:</p>
+<ul><li><strong>Human-readable</strong></li><li><strong>Lightweight</strong></li><li><strong>Easy to edit</strong></li><li><strong>Suitable for metadata</strong></li><li><strong>Suitable for configuration</strong></li><li><strong>Flexible</strong></li><li><strong>Nestable</strong></li><li><strong>Readable without specialized tools</strong></li></ul>
+<p>The format allows simple metadata:</p>
+<pre><code class="language-dafuqmeta">Name: &quot;Example&quot;;
+Version: &quot;1.0&quot;;</code></pre>
+<p>as well as more complex structures:</p>
+<pre><code class="language-dafuqmeta">Application: {
+    Name: &quot;Example&quot;;
+    Settings: {
+        Enabled: True;
+    };
+};</code></pre>
+<p>and longer human-readable content:</p>
+<pre><code class="language-dafuqmeta">Description: [
+    This is an example.
+    Additional information can be written here.
+];</code></pre>
+<p>The goal is to provide a practical format for storing structured metadata while keeping the syntax easy to understand and manually edit.</p>
+<hr>
+<h2 id="33-syntax-summary">33. Syntax Summary</h2>
+<p>A DAFUQMETA document generally follows this pattern:</p>
+<pre><code class="language-text">_FILE_START_
+
+container
+
+_FILE_END_</code></pre>
+<p>Inside the container, properties use:</p>
+<pre><code class="language-text">Key: Value;</code></pre>
+<p>Values can include basic literals such as:</p>
+<pre><code class="language-text">&quot;string&quot;
+123
+True
+False</code></pre>
+<p>as well as structured values:</p>
+<pre><code class="language-text">[]
+{}
+()</code></pre>
+<p>These structures can be nested to represent more complex metadata.</p>
+<p>DAFUQMETA is intentionally designed around a simple syntax so that metadata remains readable both as raw text and when processed by software.</p>
+    </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-main"><a class="brand brand-footer" href="../index.html"><img src="../website%20assets/icons/kea-icon.png" alt="" width="38" height="38"><span><strong>KEA</strong><small>Keyfront Electronic Arpeture</small></span></a><p>DAFUQMETA syntax guide</p><div class="footer-links"><a href="../about.html">KEA extension</a><a href="keafile.html">KEA tutorial</a><a href="../concepts.html">Concepts</a><a href="javascript.html">JavaScript tutorial</a><a href="../sitemap.xhtml">Sitemap</a><a href="https://github.com/Discode-Studio/KEA-language" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="container footer-bottom"><span>© KEA Language project · © 2027 Veylora Group · © 2027 Signabroam</span><span>Made for people who like readable files.</span></div><div class="container footer-infrastructure" aria-label="Domain and hosting providers"><span>Infrastructure</span><a class="footer-provider" href="https://www.ovhcloud.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/ovh.png" alt="" width="30" height="30">Domain registered with OVHcloud</a><a class="footer-provider" href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/cloudflare.webp" alt="" width="30" height="30">DNS &amp; CDN by Cloudflare</a><a class="footer-provider" href="https://pages.github.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/Github.png" alt="" width="30" height="30">Website hosted on GitHub Pages</a></div></footer>
+</body>
+</html>

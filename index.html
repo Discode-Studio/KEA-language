@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KEA — Keyfront Electronic Arpeture</title>
+  <meta name="description" content="Meet KEA, a readable structured-data language, and explore its companion DAFUQMETA format and editor support.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="canonical" href="https://kea.rucc.be/index.html">
+  <link rel="icon" href="website%20assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="website%20assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="website%20assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="website%20assets/favicon/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KEA">
+  <meta property="og:title" content="KEA — Keyfront Electronic Arpeture">
+  <meta property="og:description" content="A readable structured-data language, with a little more freedom.">
+  <meta property="og:url" content="https://kea.rucc.be/index.html">
+  <meta property="og:image" content="https://kea.rucc.be/website%20assets/icons/kea-icon.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="website%20assets/css/index.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="KEA home">
+        <img src="website%20assets/icons/kea-icon.png" alt="" width="42" height="42">
+        <span><strong>KEA</strong><small>Keyfront Electronic Arpeture</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="keastudio.html">KEA Studio</a><a href="products.html">Products</a>
+        <a href="about.html">KEA extension</a>
+        <a href="dafuqmeta.html">DAFUQMETA</a>
+        <a href="concepts.html">Concepts</a><a href="tutorial/keafile.html">Tutorials</a>
+        <a href="veylora.html">Veylora</a>
+        <a href="qna.html">Q&amp;A</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero hero-home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A readable format for structured data</p>
+          <h1>Structure data.<br><span>Keep it readable.</span></h1>
+          <p class="hero-lede">KEA is a human-readable data format inspired by JSON. It brings familiar structures together with flexible separators and a small set of built-in value functions.</p>
+          <div class="button-row">
+            <a class="button button-primary" href="tutorial/keafile.html">Explore the KEA tutorial <span aria-hidden="true">→</span></a>
+            <a class="button button-quiet" href="products.html">Products &amp; downloads</a>
+          </div>
+          <div class="hero-meta"><span>Open source project</span><span>Readable by design</span><span>Windows editor support</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Example KEA document">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="hero-mark"><img src="website%20assets/icons/kea-icon.png" alt="" width="118" height="118"></div>
+          <div class="code-window">
+            <div class="window-top"><span></span><span></span><span></span><b>hello.kea</b></div>
+            <pre><code><i>[keafile]</i>
+
+_ENTRY_
+
+name: <em>"KEA"</em>,
+readable: <strong>true</strong>,
+values: [
+  <em>"simple"</em>,
+  <em>"flexible"</em>
+]
+
+_END_</code></pre>
+          </div>
+          <span class="visual-note">Structured, not complicated.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container fact-row">
+        <div><strong>KEA</strong><span>Core data format</span></div>
+        <div><strong>DAFUQMETA</strong><span>Companion metadata format</span></div>
+        <div><strong>VS Code</strong><span>Syntax highlighting &amp; file icons</span></div>
+        <div><strong>Open source</strong><span>Explore the project on GitHub</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Explore the project</p>
+          <h2>One project. A few useful parts.</h2>
+          <p>Start with the format, add editor support, or take a look at the companion metadata syntax.</p>
+        </div>
+        <div class="card-grid four-up">
+          <article class="feature-card">
+            <div class="card-icon"><img src="website%20assets/icons/json.png" alt="" width="38" height="38"></div>
+            <p class="card-kicker">The language</p>
+            <h3>KEA</h3>
+            <p>Write structured data with strings, numbers, arrays, objects and readable entry markers. Commas and semicolons can both separate values.</p>
+            <a class="text-link" href="tutorial/keafile.html">Learn the syntax <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="feature-card">
+            <div class="card-icon"><img src="website%20assets/icons/html.png" alt="" width="38" height="38"></div>
+            <p class="card-kicker">The companion format</p>
+            <h3>DAFUQMETA</h3>
+            <p>A lightweight format for metadata and configuration, with nested structures, arrays and free-form text.</p>
+            <a class="text-link" href="dafuqmeta.html">Discover DAFUQMETA <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="feature-card">
+            <div class="card-icon"><img src="website%20assets/icons/kea-discord-vscode.png" alt="" width="38" height="38"></div>
+            <p class="card-kicker">The editor experience</p>
+            <h3>KEA Language for VS Code</h3>
+            <p>Syntax highlighting and file support for KEA and DAFUQMETA, plus a KEA file icon theme.</p>
+            <a class="text-link" href="about.html">About the extension <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="feature-card">
+            <div class="card-icon product-icon-pair"><img src="website%20assets/icons/python.png" alt="" width="28" height="28"><img src="website%20assets/icons/rust.png" alt="" width="28" height="28"></div>
+            <p class="card-kicker">Apps &amp; downloads</p>
+            <h3>KEA Studio</h3>
+            <p>Get the Python or Rust desktop edition, or install the VS Code extension from its VSIX package.</p>
+            <a class="text-link" href="products.html">Compare editions &amp; install <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint">
+      <div class="container split-section">
+        <div class="split-copy">
+          <p class="eyebrow">Get started</p>
+          <h2>See the format in a real file.</h2>
+          <p>The tutorial walks through the syntax with examples based on the project documentation. You can also browse the sample files in the repository.</p>
+          <div class="button-row">
+            <a class="button button-primary" href="tutorial/keafile.html">Read the KEA guide</a>
+            <a class="button button-outline" href="https://github.com/Discode-Studio/KEA-language/tree/main/extensions" target="_blank" rel="noopener noreferrer">Browse sample files</a>
+          </div>
+        </div>
+        <div class="mini-code"><span class="code-label">A small KEA example</span><pre><code>[keafile]
+
+_ENTRY_
+
+application: {
+  name: "My project",
+  enabled: true
+}
+
+_END_</code></pre></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand brand-footer" href="index.html">
+        <img src="website%20assets/icons/kea-icon.png" alt="" width="38" height="38">
+        <span><strong>KEA</strong><small>Keyfront Electronic Arpeture</small></span>
+      </a>
+      <p>A small, open-source project exploring readable data formats.</p>
+      <div class="footer-links">
+        <a href="tutorial/keafile.html">KEA tutorial</a>
+        <a href="tutorial/dafuqmeta.html">DAFUQMETA tutorial</a>
+        <a href="sitemap.xhtml">Sitemap</a>
+        <a href="https://github.com/Discode-Studio/KEA-language" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+    <div class="container footer-bottom"><span>© KEA Language project · © 2027 Veylora Group · © 2027 Signabroam</span><span>Made for people who like readable files.</span></div>
+    <div class="container footer-infrastructure" aria-label="Domain and hosting providers">
+      <span>Infrastructure</span>
+      <a class="footer-provider" href="https://www.ovhcloud.com/" target="_blank" rel="noopener noreferrer"><img src="website%20assets/icons/ovh.png" alt="" width="30" height="30">Domain registered with OVHcloud</a>
+      <a class="footer-provider" href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer"><img src="website%20assets/icons/cloudflare.webp" alt="" width="30" height="30">DNS &amp; CDN by Cloudflare</a>
+      <a class="footer-provider" href="https://pages.github.com/" target="_blank" rel="noopener noreferrer"><img src="website%20assets/icons/Github.png" alt="" width="30" height="30">Website hosted on GitHub Pages</a>
+    </div>
+  </footer>
+</body>
+</html>

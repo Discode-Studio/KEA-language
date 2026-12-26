@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KEA and DAFUQMETA with JavaScript — Tutorial</title>
+  <meta name="description" content="Learn how to create and read KEA and DAFUQMETA files as text with Node.js, and try the browser-based JavaScript KEA demo.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="canonical" href="https://kea.rucc.be/tutorial/javascript.html">
+  <link rel="icon" href="../website%20assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../website%20assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../website%20assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../website%20assets/favicon/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KEA">
+  <meta property="og:title" content="KEA and DAFUQMETA with JavaScript">
+  <meta property="og:description" content="A practical Node.js guide for writing KEA and DAFUQMETA documents as text.">
+  <meta property="og:url" content="https://kea.rucc.be/tutorial/javascript.html">
+  <meta property="og:image" content="https://kea.rucc.be/website%20assets/icons/kea-icon.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../website%20assets/css/index.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="KEA home"><img src="../website%20assets/icons/kea-icon.png" alt="" width="42" height="42"><span><strong>KEA</strong><small>Keyfront Electronic Arpeture</small></span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../keastudio.html">KEA Studio</a><a href="../products.html">Products</a><a href="../about.html">KEA extension</a><a href="../dafuqmeta.html">DAFUQMETA</a><a href="../concepts.html">Concepts</a><a href="keafile.html" aria-current="page">Tutorials</a><a href="../veylora.html">Veylora</a><a href="../qna.html">Q&amp;A</a></nav>
+  </div></header>
+  <main id="main-content">
+    <section class="page-hero page-hero-short"><div class="container tutorial-hero">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Node.js · Working with files</p>
+      <h1>Use KEA and DAFUQMETA with JavaScript.</h1>
+      <p class="hero-lede">This guide shows how to create and read the two formats as text files from Node.js. For an interactive browser-based KEA parser, try the JavaScript demo.</p>
+      <div class="button-row"><a class="button button-primary" href="../demo.html">Try the KEA browser demo <span aria-hidden="true">→</span></a><a class="button button-quiet" href="../keastudio.html">Discover KEA Studio</a><a class="button button-quiet" href="keafile.html">Learn KEA syntax</a><a class="button button-quiet" href="dafuqmeta.html">Learn DAFUQMETA syntax</a></div>
+    </div></section>
+    <div class="container tutorial-layout">
+      <aside class="tutorial-nav" aria-label="On this page">
+        <strong>On this page</strong>
+        <a href="#status">Current support</a>
+        <a href="#setup">Set up Node.js</a>
+        <a href="#kea">Write a KEA file</a>
+        <a href="#dafuqmeta">Write a DAFUQMETA file</a>
+        <a href="#read">Read files as text</a>
+        <a href="#limits">What this does not do</a>
+      </aside>
+      <article class="tutorial-content markdown-content">
+        <div class="info-note info-note-warm" id="status">
+          <strong>JavaScript support: a browser demo for KEA, no Node.js package</strong>
+          <p>The KEA website includes a JavaScript parser for its in-browser demo. This page does not use that parser: its Node.js examples only write and read raw text, and the browser demo does not currently support DAFUQMETA. The VS Code extension provides syntax highlighting and file support; it does not parse or execute these formats.</p>
+        </div>
+
+        <h2 id="setup">1. Set up Node.js</h2>
+        <p>Install Node.js, save the code examples in a file such as <code>create-files.mjs</code>, then run it with:</p>
+<pre><code class="language-bash">node create-files.mjs</code></pre>
+        <p>The examples use Node's built-in file system module and do not need an npm package.</p>
+
+        <h2 id="kea">2. Create a KEA document</h2>
+        <p>This example writes a KEA document as text to <code>sample.keafile</code>. The document syntax follows the KEA guide:</p>
+<pre><code class="language-js">import { writeFile } from "node:fs/promises";
+
+const keaSource = `[keafile]
+
+_ENTRY_
+
+name: "Sample application",
+version: "1.0",
+enabled: true
+
+_END_
+`;
+
+await writeFile("sample.keafile", keaSource, "utf8");
+console.log("Wrote sample.keafile");</code></pre>
+
+        <h2 id="dafuqmeta">3. Create a DAFUQMETA document</h2>
+        <p>DAFUQMETA uses its own file markers and, in the documented syntax, capitalized boolean values:</p>
+<pre><code class="language-js">import { writeFile } from "node:fs/promises";
+
+const metadataSource = `_FILE_START_
+
+{
+    Name: "Sample application";
+    Version: "1.0";
+    Enabled: True;
+}
+
+_FILE_END_
+`;
+
+await writeFile("sample.dafuqmeta", metadataSource, "utf8");
+console.log("Wrote sample.dafuqmeta");</code></pre>
+        <p>To run both examples from one file, include the <code>writeFile</code> import only once, then put both source constants and both <code>writeFile</code> calls in <code>create-files.mjs</code>.</p>
+
+        <h2 id="read">4. Read a document as text</h2>
+        <p>Node.js can also load the file contents as a string:</p>
+<pre><code class="language-js">import { readFile } from "node:fs/promises";
+
+const source = await readFile("sample.keafile", "utf8");
+console.log(source);</code></pre>
+        <p>This returns the original text. It does not turn KEA values into a JavaScript object or check whether the file is valid.</p>
+
+        <h2 id="limits">5. What this does not do</h2>
+        <ul>
+          <li>The Node.js examples do not parse, validate, or evaluate either format.</li>
+          <li>This guide does not provide a reusable JavaScript parser package.</li>
+          <li>The browser demo supports KEA, but not DAFUQMETA.</li>
+          <li>It does not make <code>JSON.parse()</code> understand either format.</li>
+          <li>It does not safely serialize arbitrary user-provided strings into either format.</li>
+        </ul>
+        <p>Use the examples to generate fixed text documents, or try the <a href="../demo.html">KEA browser demo</a> to edit and evaluate KEA directly in the page.</p>
+
+        <div class="guide-end">
+          <strong>Continue learning</strong>
+          <p>Try the <a href="../demo.html">KEA browser demo</a>, read the <a href="keafile.html">KEA syntax guide</a> or the <a href="dafuqmeta.html">DAFUQMETA guide</a>, or see the <a href="../keastudio.html">KEA Studio overview</a>.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand brand-footer" href="../index.html"><img src="../website%20assets/icons/kea-icon.png" alt="" width="38" height="38"><span><strong>KEA</strong><small>Keyfront Electronic Arpeture</small></span></a>
+      <p>Node.js examples and a browser-based KEA demo.</p>
+      <div class="footer-links"><a href="../demo.html">KEA browser demo</a><a href="keafile.html">KEA tutorial</a><a href="dafuqmeta.html">DAFUQMETA tutorial</a><a href="javascript.html" aria-current="page">JavaScript guide</a><a href="../keastudio.html">KEA Studio</a><a href="../sitemap.xhtml">Sitemap</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© KEA Language project · © 2027 Veylora Group · © 2027 Signabroam</span><span>Made for people who like readable files.</span></div>
+    <div class="container footer-infrastructure" aria-label="Domain and hosting providers"><span>Infrastructure</span><a class="footer-provider" href="https://www.ovhcloud.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/ovh.png" alt="" width="30" height="30">Domain registered with OVHcloud</a><a class="footer-provider" href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/cloudflare.webp" alt="" width="30" height="30">DNS &amp; CDN by Cloudflare</a><a class="footer-provider" href="https://pages.github.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/Github.png" alt="" width="30" height="30">Website hosted on GitHub Pages</a></div>
+  </footer>
+</body>
+</html>

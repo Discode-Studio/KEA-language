@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KEA Tutorial — Syntax and examples</title>
+  <meta name="description" content="Learn the KEA file structure, values, arrays, objects, separators and built-in functions through practical examples.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="canonical" href="https://kea.rucc.be/tutorial/keafile.html">
+  <link rel="icon" href="../website%20assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../website%20assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../website%20assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../website%20assets/favicon/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KEA">
+  <meta property="og:title" content="KEA Tutorial — Syntax and examples">
+  <meta property="og:description" content="A practical guide to KEA syntax, based on the project README.">
+  <meta property="og:url" content="https://kea.rucc.be/tutorial/keafile.html">
+  <meta property="og:image" content="https://kea.rucc.be/website%20assets/icons/kea-icon.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../website%20assets/css/index.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="KEA home"><img src="../website%20assets/icons/kea-icon.png" alt="" width="42" height="42"><span><strong>KEA</strong><small>Keyfront Electronic Arpeture</small></span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../keastudio.html">KEA Studio</a><a href="../products.html">Products</a><a href="../about.html">KEA extension</a><a href="../dafuqmeta.html">DAFUQMETA</a><a href="../concepts.html">Concepts</a><a href="keafile.html" aria-current="page">Tutorials</a><a href="../veylora.html">Veylora</a><a href="../qna.html">Q&amp;A</a></nav>
+  </div></header>
+  <main id="main-content">
+    <section class="page-hero page-hero-short"><div class="container tutorial-hero">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> KEA language guide</p><h1>KEA, from the first marker to nested data.</h1><p class="hero-lede">A practical walkthrough of the KEA syntax and the same core topics covered in the project README.</p>
+      <div class="button-row"><a class="button button-primary" href="https://github.com/Discode-Studio/KEA-language/blob/main/README.md" target="_blank" rel="noopener noreferrer">Open the source guide <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="dafuqmeta.html">Go to DAFUQMETA <span aria-hidden="true">→</span></a><a class="button button-quiet" href="javascript.html">JavaScript guide</a><a class="button button-quiet" href="../concepts.html">Explore project concepts <span aria-hidden="true">→</span></a></div>
+    </div></section>
+    <div class="container tutorial-layout">
+      <aside class="tutorial-nav" aria-label="On this page"><strong>On this page</strong><a href="#structure">File structure</a><a href="#keys-values">Keys &amp; values</a><a href="#collections">Arrays &amp; objects</a><a href="#separators">Separators</a><a href="#functions">Built-in functions</a><a href="#example">Complete example</a><a href="#extensions">File extensions</a></aside>
+      <article class="tutorial-content markdown-content">
+<h2 id="kea-syntax">KEA Syntax</h2>
+<p>KEA is a structured data format designed to remain simple and readable while providing additional syntax and built-in functions.</p>
+<p>KEA files use the <code>.kea, .keams, .keaos, .keafile</code> extensions.</p>
+<hr>
+<h2 id="structure">1. File Structure</h2>
+<p>Every KEA file starts with the following header:</p>
+<pre><code class="language-kea">[keafile]</code></pre>
+<p>A standard KEA document is enclosed between <code>_ENTRY_</code> and <code>_END_</code>:</p>
+<pre><code class="language-kea">[keafile]
+
+_ENTRY_
+
+name: &quot;My application&quot;,
+version: &quot;1.0&quot;,
+enabled: true
+
+_END_</code></pre>
+<p>The general structure is:</p>
+<pre><code class="language-kea">[keafile]
+
+_ENTRY_
+
+key: value
+key: value
+key: value
+
+_END_</code></pre>
+<hr>
+<h2 id="2-header">2. Header</h2>
+<p>The <code>[keafile]</code> header identifies a file as a KEA document.</p>
+<pre><code class="language-kea">[keafile]</code></pre>
+<p>It must appear at the beginning of the file.</p>
+<hr>
+<h2 id="3-entries">3. Entries</h2>
+<p>The <code>_ENTRY_</code> marker starts the main KEA entry.</p>
+<pre><code class="language-kea">_ENTRY_</code></pre>
+<p>The <code>_END_</code> marker terminates it.</p>
+<pre><code class="language-kea">_END_</code></pre>
+<p>Example:</p>
+<pre><code class="language-kea">[keafile]
+
+_ENTRY_
+
+name: &quot;Example&quot;,
+version: &quot;1.0&quot;
+
+_END_</code></pre>
+<p>A KEA document currently contains one main entry block.</p>
+<hr>
+<h2 id="keys-values">4. Keys</h2>
+<p>Keys identify values.</p>
+<p>A key can be an unquoted identifier:</p>
+<pre><code class="language-kea">name: &quot;KEA&quot;
+version: &quot;1.0&quot;
+enabled: true</code></pre>
+<p>Keys may contain letters, numbers and underscores.</p>
+<pre><code class="language-kea">application_name: &quot;My App&quot;
+version_2: &quot;2.0&quot;</code></pre>
+<p>A key can also be written as a quoted string:</p>
+<pre><code class="language-kea">&quot;application name&quot;: &quot;My App&quot;
+&quot;version number&quot;: &quot;1.0&quot;</code></pre>
+<p>This is useful when a key contains spaces or other characters that are not normally valid in an identifier.</p>
+<hr>
+<h2 id="5-key-value-separator">5. Key-Value Separator</h2>
+<p>The <code>:</code> character separates a key from its value.</p>
+<pre><code class="language-kea">name: &quot;KEA&quot;
+version: &quot;1.0&quot;
+count: 42</code></pre>
+<p>The general syntax is:</p>
+<pre><code class="language-kea">key: value</code></pre>
+<hr>
+<h2 id="6-values">6. Values</h2>
+<p>KEA supports several basic value types.</p>
+<h3 id="string">String</h3>
+<pre><code class="language-kea">name: &quot;KEA&quot;
+description: &quot;A structured data format&quot;</code></pre>
+<p>Strings are enclosed in double quotes.</p>
+<h3 id="integer">Integer</h3>
+<pre><code class="language-kea">count: 42
+port: 8080</code></pre>
+<h3 id="floating-point-number">Floating-point number</h3>
+<pre><code class="language-kea">frequency: 14.074
+temperature: 21.5</code></pre>
+<h3 id="boolean">Boolean</h3>
+<p>KEA supports two boolean values:</p>
+<pre><code class="language-kea">enabled: true
+disabled: false</code></pre>
+<h3 id="null">Null</h3>
+<p>A value can explicitly contain no value:</p>
+<pre><code class="language-kea">value: null</code></pre>
+<hr>
+<h2 id="7-strings">7. Strings</h2>
+<p>Strings use double quotes:</p>
+<pre><code class="language-kea">name: &quot;Hello world&quot;</code></pre>
+<p>They can contain spaces:</p>
+<pre><code class="language-kea">message: &quot;This is a KEA string&quot;</code></pre>
+<p>Special characters can be escaped using backslashes.</p>
+<pre><code class="language-kea">message: &quot;Hello \&quot;world\&quot;&quot;</code></pre>
+<hr>
+<h2 id="collections">8. Arrays</h2>
+<p>Arrays are enclosed in square brackets:</p>
+<pre><code class="language-kea">values: [
+    &quot;one&quot;,
+    &quot;two&quot;,
+    &quot;three&quot;
+]</code></pre>
+<p>Arrays can contain different types of values:</p>
+<pre><code class="language-kea">values: [
+    &quot;KEA&quot;,
+    42,
+    3.14,
+    true,
+    null
+]</code></pre>
+<p>Arrays can also contain objects:</p>
+<pre><code class="language-kea">users: [
+    {
+        name: &quot;Alice&quot;,
+        id: 1
+    },
+    {
+        name: &quot;Bob&quot;,
+        id: 2
+    }
+]</code></pre>
+<hr>
+<h2 id="8-1-array-separators">8.1 Array Separators</h2>
+<p>Array elements can be separated using commas:</p>
+<pre><code class="language-kea">values: [
+    one,
+    two,
+    three
+]</code></pre>
+<p>Semicolons are also supported:</p>
+<pre><code class="language-kea">values: [
+    one;
+    two;
+    three
+]</code></pre>
+<p>Trailing separators are allowed:</p>
+<pre><code class="language-kea">values: [
+    one,
+    two,
+    three,
+]</code></pre>
+<p>The same applies when using semicolons:</p>
+<pre><code class="language-kea">values: [
+    one;
+    two;
+    three;
+]</code></pre>
+<hr>
+<h2 id="9-objects">9. Objects</h2>
+<p>Objects are enclosed in curly braces:</p>
+<pre><code class="language-kea">application: {
+    name: &quot;KEA&quot;,
+    version: &quot;1.0&quot;,
+    enabled: true
+}</code></pre>
+<p>Objects contain key-value pairs using the same <code>:</code> syntax as the main entry.</p>
+<p>Objects can be nested:</p>
+<pre><code class="language-kea">application: {
+    name: &quot;KEA&quot;,
+    version: {
+        major: 1,
+        minor: 0,
+        patch: 0
+    }
+}</code></pre>
+<hr>
+<h2 id="9-1-object-separators">9.1 Object Separators</h2>
+<p>Object properties can be separated with commas:</p>
+<pre><code class="language-kea">application: {
+    name: &quot;KEA&quot;,
+    version: &quot;1.0&quot;,
+    enabled: true
+}</code></pre>
+<p>Or semicolons:</p>
+<pre><code class="language-kea">application: {
+    name: &quot;KEA&quot;;
+    version: &quot;1.0&quot;;
+    enabled: true
+}</code></pre>
+<p>Trailing separators are allowed:</p>
+<pre><code class="language-kea">application: {
+    name: &quot;KEA&quot;,
+    version: &quot;1.0&quot;,
+    enabled: true,
+}</code></pre>
+<hr>
+<h2 id="separators">10. Separators</h2>
+<p>KEA accepts both <code>,</code> and <code>;</code> as separators between entries.</p>
+<p>For example:</p>
+<pre><code class="language-kea">_ENTRY_
+
+name: &quot;KEA&quot;,
+version: &quot;1.0&quot;,
+enabled: true
+
+_END_</code></pre>
+<p>The same structure can be written using semicolons:</p>
+<pre><code class="language-kea">_ENTRY_
+
+name: &quot;KEA&quot;;
+version: &quot;1.0&quot;;
+enabled: true
+
+_END_</code></pre>
+<p>They can also be mixed:</p>
+<pre><code class="language-kea">_ENTRY_
+
+name: &quot;KEA&quot;,
+version: &quot;1.0&quot;;
+enabled: true,
+
+_END_</code></pre>
+<p>Trailing separators are allowed.</p>
+<hr>
+<h2 id="functions">11. KEA Functions</h2>
+<p>KEA provides built-in functions that can be used directly as values.</p>
+<p>The current built-in functions are:</p>
+<ul><li><code>range()</code></li><li><code>random()</code></li><li><code>rr()</code></li></ul>
+<p>Functions use parentheses:</p>
+<pre><code class="language-kea">value: function(...)</code></pre>
+<hr>
+<h2 id="12-range">12. <code>range()</code></h2>
+<p><code>range()</code> generates a random integer inside a specified range.</p>
+<p>Syntax:</p>
+<pre><code class="language-kea">range(&quot;MIN-MAX&quot;)</code></pre>
+<p>Example:</p>
+<pre><code class="language-kea">number: range(&quot;10-250&quot;)</code></pre>
+<p>This generates an integer between <code>10</code> and <code>250</code>, inclusive.</p>
+<p>For example, the result could be:</p>
+<pre><code class="language-text">42</code></pre>
+<p>or:</p>
+<pre><code class="language-text">173</code></pre>
+<p>but never below <code>10</code> or above <code>250</code>.</p>
+<hr>
+<h2 id="13-random">13. <code>random()</code></h2>
+<p><code>random()</code> randomly selects one value from the provided arguments.</p>
+<p>Syntax:</p>
+<pre><code class="language-kea">random(value1, value2, value3)</code></pre>
+<p>Example:</p>
+<pre><code class="language-kea">mode: random(&quot;FM&quot;, &quot;AM&quot;, &quot;USB&quot;, &quot;LSB&quot;)</code></pre>
+<p>Possible results include:</p>
+<pre><code class="language-text">FM</code></pre>
+<pre><code class="language-text">AM</code></pre>
+<pre><code class="language-text">USB</code></pre>
+<p>or:</p>
+<pre><code class="language-text">LSB</code></pre>
+<p><code>random()</code> can be used with different value types:</p>
+<pre><code class="language-kea">value: random(&quot;hello&quot;, &quot;world&quot;, 42, true)</code></pre>
+<p>The function returns one of the supplied values.</p>
+<hr>
+<h2 id="14-rr">14. <code>rr()</code></h2>
+<p><code>rr()</code> generates a random integer between two numeric values.</p>
+<p>Syntax:</p>
+<pre><code class="language-kea">rr(MIN, MAX)</code></pre>
+<p>Example:</p>
+<pre><code class="language-kea">number: rr(12, 500)</code></pre>
+<p>The result is an integer between <code>12</code> and <code>500</code>, inclusive.</p>
+<p>The arguments may also be written as strings representing numbers:</p>
+<pre><code class="language-kea">number: rr(&quot;12&quot;, &quot;500&quot;)</code></pre>
+<hr>
+<h2 id="15-functions-inside-arrays">15. Functions Inside Arrays</h2>
+<p>KEA functions can be used inside arrays.</p>
+<pre><code class="language-kea">values: [
+    rr(1, 100),
+    random(&quot;FM&quot;, &quot;AM&quot;, &quot;USB&quot;),
+    range(&quot;100-200&quot;)
+]</code></pre>
+<p>Each function is evaluated when the document is parsed.</p>
+<hr>
+<h2 id="16-functions-inside-objects">16. Functions Inside Objects</h2>
+<p>Functions can also be used inside objects:</p>
+<pre><code class="language-kea">radio: {
+    mode: random(&quot;FM&quot;, &quot;AM&quot;, &quot;USB&quot;, &quot;LSB&quot;),
+    frequency: rr(1000, 2000),
+    signal: range(&quot;10-100&quot;)
+}</code></pre>
+<hr>
+<h2 id="17-nested-structures">17. Nested Structures</h2>
+<p>Arrays and objects can be nested together.</p>
+<pre><code class="language-kea">application: {
+    name: &quot;KEA&quot;,
+    versions: [
+        {
+            major: 1,
+            minor: 0
+        },
+        {
+            major: 1,
+            minor: 1
+        }
+    ]
+}</code></pre>
+<p>A function can also appear at any supported value position:</p>
+<pre><code class="language-kea">configuration: {
+    mode: random(&quot;FM&quot;, &quot;AM&quot;, &quot;USB&quot;),
+    values: [
+        rr(10, 100),
+        range(&quot;100-500&quot;)
+    ]
+}</code></pre>
+<hr>
+<h2 id="example">18. Complete Example</h2>
+<p>A complete KEA document can combine all of these features:</p>
+<pre><code class="language-kea">[keafile]
+
+_ENTRY_
+
+id: &quot;wbnaql&quot;,
+name: &quot;NameOfApp&quot;,
+version: &quot;1.10&quot;,
+client: 1,
+
+enabled: true,
+debug: false,
+optional: null,
+
+random_number: range(&quot;10-250&quot;),
+random_mode: random(&quot;FM&quot;, &quot;AM&quot;, &quot;USB&quot;, &quot;LSB&quot;),
+random_frequency: rr(12, 500),
+
+&quot;random in range&quot;: rr(&quot;12&quot;, &quot;500&quot;),
+
+&quot;multiple entries&quot;: [
+    &quot;one&quot;,
+    &quot;two&quot;,
+    &quot;three&quot;,
+    &quot;a lot of entries&quot;,
+],
+
+configuration: {
+    name: &quot;Main configuration&quot;,
+    version: 1,
+    enabled: true,
+
+    values: [
+        rr(1, 100),
+        random(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;),
+        range(&quot;100-500&quot;),
+    ],
+}
+
+_END_</code></pre>
+<hr>
+<h2 id="19-minimal-kea-file">19. Minimal KEA File</h2>
+<p>The smallest basic KEA document is:</p>
+<pre><code class="language-kea">[keafile]
+
+_ENTRY_
+
+_END_</code></pre>
+<hr>
+<h2 id="20-syntax-overview">20. Syntax Overview</h2>
+<table><thead><tr><th>Syntax</th><th>Description</th></tr></thead><tbody><tr><td><code>[keafile]</code></td><td>KEA file header</td></tr><tr><td><code>_ENTRY_</code></td><td>Starts the main entry</td></tr><tr><td><code>_END_</code></td><td>Ends the main entry</td></tr><tr><td><code>:</code></td><td>Separates keys and values</td></tr><tr><td><code>,</code></td><td>Value/entry separator</td></tr><tr><td><code>;</code></td><td>Alternative value/entry separator</td></tr><tr><td><code>&quot;</code></td><td>String delimiter</td></tr><tr><td><code>[]</code></td><td>Array</td></tr><tr><td><code>{}</code></td><td>Object</td></tr><tr><td><code>()</code></td><td>Function arguments</td></tr><tr><td><code>true</code></td><td>Boolean true</td></tr><tr><td><code>false</code></td><td>Boolean false</td></tr><tr><td><code>null</code></td><td>Null value</td></tr><tr><td><code>range()</code></td><td>Random integer from a string range</td></tr><tr><td><code>random()</code></td><td>Randomly selects a value</td></tr><tr><td><code>rr()</code></td><td>Random integer between two values</td></tr></tbody></table>
+<hr>
+<h2 id="21-design-philosophy">21. Design Philosophy</h2>
+<p>KEA is intentionally permissive.</p>
+<p>The syntax is designed to be:</p>
+<ul><li><strong>Human-readable</strong></li><li><strong>Easy to write</strong></li><li><strong>Easy to parse</strong></li><li><strong>More expressive than plain JSON</strong></li><li><strong>Suitable for configuration and structured data</strong></li><li><strong>Flexible with separators</strong></li><li><strong>Capable of evaluating built-in functions</strong></li></ul>
+<p>For example, these are all valid separator styles:</p>
+<pre><code class="language-kea">name: &quot;KEA&quot;,
+version: &quot;1.0&quot;,
+enabled: true</code></pre>
+<pre><code class="language-kea">name: &quot;KEA&quot;;
+version: &quot;1.0&quot;;
+enabled: true</code></pre>
+<p>and:</p>
+<pre><code class="language-kea">name: &quot;KEA&quot;,
+version: &quot;1.0&quot;;
+enabled: true,</code></pre>
+<p>The goal is to keep KEA convenient to write without requiring excessive punctuation.</p>
+<hr>
+<h2 id="extensions">22. File Extension</h2>
+<p>KEA files use:</p>
+<pre><code class="language-text">.kea, .keaos, .keams and .keafile</code></pre>
+<p>Example:</p>
+<pre><code class="language-text">config.kea
+settings.keaos
+application.keams
+data.keafile</code></pre>
+<p>The <code>[keafile]</code> header identifies the content as a KEA document regardless of the filename.</p>
+    </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-main"><a class="brand brand-footer" href="../index.html"><img src="../website%20assets/icons/kea-icon.png" alt="" width="38" height="38"><span><strong>KEA</strong><small>Keyfront Electronic Arpeture</small></span></a><p>KEA syntax guide</p><div class="footer-links"><a href="../about.html">KEA extension</a><a href="dafuqmeta.html">DAFUQMETA tutorial</a><a href="../concepts.html">Concepts</a><a href="javascript.html">JavaScript tutorial</a><a href="../sitemap.xhtml">Sitemap</a><a href="https://github.com/Discode-Studio/KEA-language" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="container footer-bottom"><span>© KEA Language project · © 2027 Veylora Group · © 2027 Signabroam</span><span>Made for people who like readable files.</span></div><div class="container footer-infrastructure" aria-label="Domain and hosting providers"><span>Infrastructure</span><a class="footer-provider" href="https://www.ovhcloud.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/ovh.png" alt="" width="30" height="30">Domain registered with OVHcloud</a><a class="footer-provider" href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/cloudflare.webp" alt="" width="30" height="30">DNS &amp; CDN by Cloudflare</a><a class="footer-provider" href="https://pages.github.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/Github.png" alt="" width="30" height="30">Website hosted on GitHub Pages</a></div></footer>
+</body>
+</html>

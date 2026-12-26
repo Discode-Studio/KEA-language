@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online KEA Studio Demo — KEA Language</title>
+  <meta name="description" content="Try KEA in your browser: edit a document, evaluate its built-in functions and inspect the resulting JSON.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="canonical" href="https://kea.rucc.be/demo.html">
+  <link rel="icon" href="website%20assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="website%20assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="website%20assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="website%20assets/favicon/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KEA">
+  <meta property="og:title" content="Online KEA Studio Demo">
+  <meta property="og:description" content="Edit and evaluate KEA documents in a JavaScript-powered browser demo.">
+  <meta property="og:url" content="https://kea.rucc.be/demo.html">
+  <meta property="og:image" content="https://kea.rucc.be/website%20assets/icons/kea-icon.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="website%20assets/css/index.css">
+  <script src="website%20assets/js/kea-parser.js" defer></script>
+  <script src="website%20assets/js/kea-demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="KEA home">
+        <img src="website%20assets/icons/kea-icon.png" alt="" width="42" height="42">
+        <span><strong>KEA</strong><small>Keyfront Electronic Arpeture</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="keastudio.html" aria-current="page">KEA Studio</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">KEA extension</a>
+        <a href="dafuqmeta.html">DAFUQMETA</a>
+        <a href="concepts.html">Concepts</a>
+        <a href="tutorial/keafile.html">Tutorials</a>
+        <a href="veylora.html">Veylora</a>
+        <a href="qna.html">Q&amp;A</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero page-hero-short">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Browser demo · JavaScript</p>
+        <h1>Try KEA in your browser.</h1>
+        <p class="hero-lede">Edit a KEA document, evaluate it, and see the resulting data as JSON. This lightweight demo focuses on the KEA editor and preview—not the desktop app's extra tools.</p>
+        <p class="demo-privacy"><strong>Your code stays in this browser.</strong> The preview runs locally in JavaScript; no document is uploaded.</p>
+      </div>
+    </section>
+
+    <section class="section demo-section">
+      <div class="container">
+        <div class="demo-toolbar">
+          <div class="demo-sample-control">
+            <label for="demo-sample">Example</label>
+            <select id="demo-sample">
+              <option value="starter">Basic KEA document</option>
+              <option value="nested">Nested data and functions</option>
+            </select>
+            <button class="demo-button demo-button-secondary" id="load-sample" type="button">Load example</button>
+          </div>
+          <button class="demo-button demo-button-primary" id="evaluate-demo" type="button">Evaluate preview</button>
+        </div>
+
+        <div class="demo-workspace">
+          <section class="demo-pane" aria-labelledby="source-heading">
+            <div class="demo-pane-heading">
+              <div>
+                <p class="card-kicker">Editor</p>
+                <h2 id="source-heading">KEA source</h2>
+              </div>
+              <span class="demo-file-label">.kea</span>
+            </div>
+            <label class="visually-hidden" for="kea-source">Edit KEA source</label>
+            <textarea id="kea-source" class="demo-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="editor-help">[keafile]
+
+_ENTRY_
+
+name: "My KEA project",
+version: "1.0",
+enabled: true,
+
+_END_
+</textarea>
+            <p class="demo-help" id="editor-help">Edit the source, then select <strong>Evaluate preview</strong>. Press Tab to indent.</p>
+          </section>
+
+          <section class="demo-pane" aria-labelledby="preview-heading">
+            <div class="demo-pane-heading">
+              <div>
+                <p class="card-kicker">Live result</p>
+                <h2 id="preview-heading">JSON preview</h2>
+              </div>
+              <span class="demo-json-label">JSON</span>
+            </div>
+            <pre class="demo-result"><code id="kea-result"></code></pre>
+            <p class="demo-status" id="demo-status" role="status" aria-live="polite"></p>
+            <p class="demo-error" id="demo-error" role="alert"></p>
+          </section>
+        </div>
+
+        <p class="demo-footnote">The demo supports KEA documents, including nested objects, arrays, comments, and the <code>random()</code>, <code>rr()</code>, and <code>range()</code> functions. Since JavaScript cannot represent every integer exactly, integers outside its safe range are rejected. DAFUQMETA and desktop-only tools are not included.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand brand-footer" href="index.html">
+        <img src="website%20assets/icons/kea-icon.png" alt="" width="38" height="38">
+        <span><strong>KEA</strong><small>Keyfront Electronic Arpeture</small></span>
+      </a>
+      <p>A small, browser-based KEA editor demo.</p>
+      <div class="footer-links">
+        <a href="keastudio.html">KEA Studio</a>
+        <a href="tutorial/keafile.html">KEA tutorial</a>
+        <a href="tutorial/javascript.html">JavaScript guide</a>
+        <a href="sitemap.xhtml">Sitemap</a>
+      </div>
+    </div>
+    <div class="container footer-bottom"><span>© KEA Language project · © 2027 Veylora Group · © 2027 Signabroam</span><span>Made for people who like readable files.</span></div>
+    <div class="container footer-infrastructure" aria-label="Domain and hosting providers">
+      <span>Infrastructure</span>
+      <a class="footer-provider" href="https://www.ovhcloud.com/" target="_blank" rel="noopener noreferrer"><img src="website%20assets/icons/ovh.png" alt="" width="30" height="30">Domain registered with OVHcloud</a>
+      <a class="footer-provider" href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer"><img src="website%20assets/icons/cloudflare.webp" alt="" width="30" height="30">DNS &amp; CDN by Cloudflare</a>
+      <a class="footer-provider" href="https://pages.github.com/" target="_blank" rel="noopener noreferrer"><img src="website%20assets/icons/Github.png" alt="" width="30" height="30">Website hosted on GitHub Pages</a>
+    </div>
+  </footer>
+</body>
+</html>
