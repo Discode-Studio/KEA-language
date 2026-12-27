@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KEA Parser Compatibility — JSON.parse and kea.parse</title>
+  <meta name="description" content="Learn why JSON.parse does not parse KEA files, what parser support exists today, and the closed-beta status of kea.parse.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="canonical" href="https://kea.rucc.be/tutorial/parsing.html">
+  <link rel="icon" href="../website%20assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../website%20assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../website%20assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../website%20assets/favicon/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KEA">
+  <meta property="og:title" content="KEA Parser Compatibility">
+  <meta property="og:description" content="Current parser support, JSON.parse compatibility, and the kea.parse project status.">
+  <meta property="og:url" content="https://kea.rucc.be/tutorial/parsing.html">
+  <meta property="og:image" content="https://kea.rucc.be/website%20assets/icons/kea-icon.png">
+  <meta name="twitter:card" content="summary">
+  <script src="../website%20assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../website%20assets/css/index.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="KEA home"><img src="../website%20assets/icons/kea-icon.png" alt="" width="42" height="42"><span><strong>KEA</strong><small>Keyfront Electronic Aperture</small></span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../keastudio.html">KEA Studio</a><a href="../products.html">Products</a><a href="../about.html">KEA extension</a><a href="../dafuqmeta.html">DAFUQMETA</a><a href="../concepts.html">Concepts</a><a href="keafile.html" aria-current="page">Tutorials</a><a href="../veylora.html">Veylora</a><a href="../qna.html">Q&amp;A</a></nav>
+  </div></header>
+  <main id="main-content">
+    <section class="page-hero page-hero-short"><div class="container tutorial-hero">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Parser compatibility</p>
+      <h1>KEA is JSON-inspired, but it is not JSON.</h1>
+      <p class="hero-lede">See what <code>JSON.parse()</code> can and cannot read, which KEA parsers exist today, and what is still only a closed-beta or future project.</p>
+      <div class="button-row"><a class="button button-primary" href="keafile.html">Learn KEA syntax <span aria-hidden="true">→</span></a><a class="button button-quiet" href="javascript.html">JavaScript file guide</a><a class="button button-quiet" href="../demo.html">Try the browser demo</a></div>
+    </div></section>
+    <div class="container tutorial-layout">
+      <aside class="tutorial-nav" aria-label="On this page">
+        <strong>On this page</strong>
+        <a href="#json-parse">JSON.parse()</a>
+        <a href="#available">Available parsers</a>
+        <a href="#kea-parse">The kea.parse project</a>
+        <a href="#status">What to use today</a>
+      </aside>
+      <article class="tutorial-content markdown-content">
+        <h2 id="json-parse">1. Does JSON.parse() support KEA?</h2>
+        <p>No. JavaScript's <code>JSON.parse()</code> accepts text that is valid JSON. KEA is inspired by JSON, but its complete files use KEA-specific structure and syntax, such as file and entry markers, unquoted keys, and built-in functions.</p>
+        <pre><code class="language-js">const jsonText = '{"name":"KEA"}';
+const value = JSON.parse(jsonText); // Valid JSON text
+
+const keaText = `[keafile]
+_ENTRY_
+name: "KEA"
+_END_`;
+JSON.parse(keaText); // Throws SyntaxError: this is KEA, not JSON</code></pre>
+        <p>Some individual fragments may also happen to be valid JSON, but that does not make <code>JSON.parse()</code> a KEA parser or validate a complete KEA file. It cannot interpret KEA-specific markers, syntax, or functions. DAFUQMETA is a separate format and is not supported by <code>JSON.parse()</code> either.</p>
+
+        <h2 id="available">2. What parsers are available today?</h2>
+        <ul>
+          <li><strong>Browser demo:</strong> the website has a standalone JavaScript parser for its interactive KEA demo. It is demo-specific, does not support DAFUQMETA, and is not a published Node.js package.</li>
+          <li><strong>KEA Studio:</strong> the Python and Rust editions include parser implementations, but these are still closed-beta features. They are not public, stable libraries or supported APIs.</li>
+          <li><strong>VS Code extension:</strong> it provides syntax highlighting and file support; it does not parse or execute KEA.</li>
+        </ul>
+
+        <h2 id="kea-parse">3. What is the kea.parse project?</h2>
+        <p><code>kea.parse</code> is the name associated with a possible parser project for JavaScript and Python. A public API, package design, and release plan have not been decided, so it should be treated as a future project rather than something available for application code today.</p>
+        <p>The parser work already inside KEA Studio's Python and Rust editions remains closed beta. Its presence in those editions does not mean that a public <code>kea.parse</code> package or stable external API is available.</p>
+
+        <h2 id="status">4. What should I use today?</h2>
+        <p>Use the <a href="../demo.html">KEA browser demo</a> to try KEA interactively, or use KEA Studio's supported features. In Node.js, the <a href="javascript.html">JavaScript file guide</a> shows how to read and write KEA as text without parsing it.</p>
+        <p>Do not pass a complete KEA or DAFUQMETA file to <code>JSON.parse()</code>, and do not rely on the closed-beta Studio parsers as public APIs.</p>
+
+        <div class="guide-end">
+          <strong>Continue learning</strong>
+          <p>Read the <a href="keafile.html">KEA syntax guide</a>, explore the <a href="../demo.html">browser demo</a>, or review the project's <a href="../concepts.html">early concepts</a>.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand brand-footer" href="../index.html"><img src="../website%20assets/icons/kea-icon.png" alt="" width="38" height="38"><span><strong>KEA</strong><small>Keyfront Electronic Aperture</small></span></a>
+      <p>Parser compatibility and current support status.</p>
+      <div class="footer-links"><a href="keafile.html">KEA tutorial</a><a href="dafuqmeta.html">DAFUQMETA tutorial</a><a href="javascript.html">JavaScript guide</a><a href="parsing.html" aria-current="page">Parser compatibility</a><a href="../keastudio.html">KEA Studio</a><a href="../sitemap.xhtml">Sitemap</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© KEA Language project · © 2027 Veylora Group · © 2027 Signabroam</span><span>Made for people who like readable files.</span></div>
+    <div class="container footer-infrastructure" aria-label="Domain and hosting providers"><span>Infrastructure</span><a class="footer-provider" href="https://www.ovhcloud.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/ovh.png" alt="" width="30" height="30">Domain registered with OVHcloud</a><a class="footer-provider" href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/cloudflare.webp" alt="" width="30" height="30">DNS &amp; CDN by Cloudflare</a><a class="footer-provider" href="https://pages.github.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/Github.png" alt="" width="30" height="30">Website hosted on GitHub Pages</a></div>
+  </footer>
+</body>
+</html>
