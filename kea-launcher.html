@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kea Launcher — Install and manage KEA Studio</title>
+  <meta name="description" content="Learn how Kea Launcher installs, organizes and launches Python and Rust editions of KEA Studio on Windows.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="canonical" href="https://kea.rucc.be/kea-launcher.html">
+  <link rel="icon" href="website%20assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="website%20assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="website%20assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="website%20assets/favicon/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KEA">
+  <meta property="og:title" content="Kea Launcher — Install and manage KEA Studio">
+  <meta property="og:description" content="Install, organize and launch multiple Python and Rust editions of KEA Studio with Kea Launcher for Windows.">
+  <meta property="og:url" content="https://kea.rucc.be/kea-launcher.html">
+  <meta property="og:image" content="https://kea.rucc.be/website%20assets/icons/kea-icon.png">
+  <meta name="twitter:card" content="summary">
+  <script src="website%20assets/js/theme.js"></script>
+  <link rel="stylesheet" href="website%20assets/css/index.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="KEA home">
+        <img src="website%20assets/icons/kea-icon.png" alt="" width="42" height="42">
+        <span><strong>KEA</strong><small>Keyfront Electronic Aperture</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="keastudio.html">KEA Studio</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">KEA extension</a>
+        <a href="dafuqmeta.html">DAFUQMETA</a>
+        <a href="concepts.html">Concepts</a>
+        <a href="tutorial/keafile.html">Tutorials</a>
+        <a href="veylora.html">Veylora</a>
+        <a href="qna.html">Q&amp;A</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Windows app · Launcher 0.3</p>
+          <h1>Meet Kea Launcher.</h1>
+          <p class="hero-lede">Kea Launcher helps you find, install, organize and start KEA Studio releases. Choose the Python or Rust edition, keep versions side by side, and decide which installation to use.</p>
+          <div class="button-row">
+            <a class="button button-primary" href="https://github.com/Discode-Studio/KEA-language/releases/download/Launcher_0.3/Kea-Launcher-Setup.exe">Download Kea Launcher <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="products.html#install-launcher">Installation instructions</a>
+          </div>
+          <p class="product-footnote">Requires Windows and an internet connection to browse and download Studio releases.</p>
+        </div>
+        <div class="page-hero-art">
+          <div class="product-hero-mark">
+            <img src="website%20assets/icons/kea-icon.png" alt="" width="84" height="84">
+            <strong>One launcher.<br>Multiple Studio versions.</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">What it does</p>
+          <h2>Your KEA Studio installations, in one place.</h2>
+          <p>Launcher and Studio are separate applications with independently managed versions.</p>
+        </div>
+        <div class="card-grid three-up">
+          <article class="feature-card">
+            <p class="card-kicker">Find releases</p>
+            <h3>Browse compatible editions</h3>
+            <p>Kea Launcher checks official GitHub releases for supported Windows application files. A release appears only when it contains a compatible asset, and Python and Rust editions are listed separately when available.</p>
+          </article>
+          <article class="feature-card">
+            <p class="card-kicker">Keep versions</p>
+            <h3>Install editions side by side</h3>
+            <p>Install different releases and editions without one replacing another. Studio files are stored in a version-specific folder under <code>%USERPROFILE%\Veylora Apps\KEA Launcher\KeaStudio_{Version}</code>.</p>
+          </article>
+          <article class="feature-card">
+            <p class="card-kicker">Start and organize</p>
+            <h3>Choose what to launch</h3>
+            <p>Use the Versions page to review, launch or remove installations, and the Play page to choose which installed edition to open. Set a default version and edition for supported files.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">More than downloads</p>
+          <h2>Shortcuts, file associations and safer installs.</h2>
+          <p>Kea Launcher also helps connect installed Studio versions with the files you work with on Windows.</p>
+        </div>
+        <div class="card-grid two-up">
+          <article class="feature-card">
+            <p class="card-kicker">Download checks</p>
+            <h3>Check supported release assets</h3>
+            <p>Launcher checks that a downloaded Studio file is a Windows executable. When GitHub provides a SHA-256 digest, it verifies the download against that digest.</p>
+          </article>
+          <article class="feature-card">
+            <p class="card-kicker">Windows file associations</p>
+            <h3>Open KEA files with your default edition</h3>
+            <p>You can register the launcher for these extensions so it opens your selected default Studio version with the file:</p>
+            <div class="extension-chips" aria-label="Supported file extensions">
+              <code>.kea</code><code>.keaos</code><code>.keams</code><code>.keafile</code><code>.dafuqmeta</code>
+            </div>
+            <p>Windows may ask you to confirm Kea Launcher as the default app in Settings.</p>
+          </article>
+          <article class="feature-card">
+            <p class="card-kicker">Shortcuts</p>
+            <h3>Launch the way you prefer</h3>
+            <p>Installing Kea Launcher creates Start Menu and Desktop shortcuts for the launcher. You can also create Desktop shortcuts for individual installed Studio editions.</p>
+          </article>
+          <article class="feature-card">
+            <p class="card-kicker">Independent versions</p>
+            <h3>Keep control of existing installs</h3>
+            <p>Installing another Studio release does not automatically replace or remove existing versions. The launcher version is also managed separately from the Studio versions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">How it works</p>
+          <h2>From download to your chosen Studio edition.</h2>
+        </div>
+        <ol class="install-steps">
+          <li><div><strong>Install Kea Launcher</strong><p>Download <code>Kea-Launcher-Setup.exe</code> from the official release and choose <em>Install Launcher</em>. The setup program also serves as the launcher and installs it in <code>C:\Program Files\Kea Launcher</code>.</p></div></li>
+          <li><div><strong>Pick a release and edition</strong><p>Browse compatible releases and install Python, Rust, or both. Downloads are checked as Windows executables, and SHA-256 is verified when GitHub provides a digest.</p></div></li>
+          <li><div><strong>Launch and manage Studio</strong><p>Use the Versions page to manage installations and the Play page to choose one to open. You can also select the default edition for associated files.</p></div></li>
+        </ol>
+        <div class="info-note">
+          <strong>Launcher version and Studio version are separate.</strong>
+          <p>Updating Kea Launcher does not change the KEA Studio versions you have installed. Existing installations remain until you remove them.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Looking ahead</p>
+          <h2>Use the launcher for upcoming Studio releases.</h2>
+          <p>The older KEA Studio setup wizard is being phased out and is not expected to support upcoming Studio releases. Kea Launcher is the recommended way to install and manage new versions. Standalone Studio executables remain available for manual use.</p>
+        </div>
+        <div class="callout">
+          <div>
+            <p class="eyebrow">Kea Launcher 0.3</p>
+            <h2>Get it from the official release.</h2>
+            <p>Kea Launcher is currently a Windows application. File associations may require confirmation in Windows Settings.</p>
+          </div>
+          <a class="button button-primary" href="https://github.com/Discode-Studio/KEA-language/releases/tag/Launcher_0.3" target="_blank" rel="noopener noreferrer">Read release notes <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand brand-footer" href="index.html">
+        <img src="website%20assets/icons/kea-icon.png" alt="" width="38" height="38">
+        <span><strong>KEA</strong><small>Keyfront Electronic Aperture</small></span>
+      </a>
+      <p>A launcher for managing KEA Studio editions.</p>
+      <div class="footer-links">
+        <a href="products.html">Downloads</a>
+        <a href="keastudio.html">About KEA Studio</a>
+        <a href="products.html#install-launcher">Installation steps</a>
+        <a href="sitemap.xhtml">Sitemap</a>
+      </div>
+    </div>
+    <div class="container footer-bottom"><span>© KEA Language project · © 2027 Veylora Group · © 2027 Signabroam</span><span>Made for people who like readable files.</span></div>
+    <div class="container footer-infrastructure" aria-label="Domain and hosting providers">
+      <span>Infrastructure</span>
+      <a class="footer-provider" href="https://www.ovhcloud.com/" target="_blank" rel="noopener noreferrer"><img src="website%20assets/icons/ovh.png" alt="" width="30" height="30">Domain registered with OVHcloud</a>
+      <a class="footer-provider" href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer"><img src="website%20assets/icons/cloudflare.webp" alt="" width="30" height="30">DNS &amp; CDN by Cloudflare</a>
+      <a class="footer-provider" href="https://pages.github.com/" target="_blank" rel="noopener noreferrer"><img src="website%20assets/icons/Github.png" alt="" width="30" height="30">Website hosted on GitHub Pages</a>
+    </div>
+  </footer>
+</body>
+</html>

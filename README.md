@@ -1,6 +1,6 @@
 <div align="center">
 
-# Keyfront Electronic Arpeture
+# Keyfront Electronic Aperture
 
 [![Base format](https://img.shields.io/badge/Base_format-JSON-ff7a00?style=for-the-badge&logo=json&logoColor=white)](https://www.json.org/json-en.html)
 [![KEA](https://img.shields.io/badge/KEA-Language-0B1F3A?style=for-the-badge&logo=KEA&logoColor=white)](#kea-syntax)
