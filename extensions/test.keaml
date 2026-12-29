@@ -1,0 +1,5 @@
+<keaml: "test file>
+Name: "Test File",
+Description: "This is a test KEAML file for demonstration purposes.",
+Purpose: ".keaml",
+ExtensionForThisFile: ".keaml"

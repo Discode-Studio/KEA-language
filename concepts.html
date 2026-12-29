@@ -48,6 +48,7 @@
         <p class="eyebrow"><span class="eyebrow-dot"></span> Ideas in progress</p>
         <h1>Concepts, not commitments.</h1>
         <p class="hero-lede">A place to share ideas we are thinking about for KEA. Concepts here are not supported features, a roadmap, or a promise that we will build them.</p>
+        <div class="button-row"><a class="button button-primary" href="comparison.html">Compare data formats <span aria-hidden="true">→</span></a></div>
       </div>
     </section>
 
@@ -78,6 +79,40 @@
           </article>
         </div>
         <p class="install-alternative">This page records an idea for discussion. It does not describe an available KEA feature.</p>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="keaml-ktf">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">New format ideas · design stage</p>
+          <h2>KEAML, KTF, and KE-B64.</h2>
+          <p>Three proposed formats with different goals: configuration, token values, and Base64-encoded KEA data.</p>
+        </div>
+        <div class="card-grid three-up">
+          <article class="feature-card">
+            <p class="card-kicker">Configuration concept</p>
+            <h3><a href="keaml.html">KEAML</a></h3>
+            <p>A categorized, TOML-inspired configuration format with a draft section header and comma-separated settings.</p>
+            <p>Its syntax and value rules are still being designed. It is not implemented, in production, or part of KEA Studio.</p>
+            <a class="text-link" href="tutorial/keaml.html">Read the draft tutorial <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="feature-card">
+            <p class="card-kicker">Token-file concept</p>
+            <h3><a href="ktf.html">KTF · Keyfront Token File</a></h3>
+            <p>A proposed .env-inspired format with <code>@KTF</code>, <code>&lt;IN&gt;</code>, <code>&lt;OUT&gt;</code>, and key-value entries.</p>
+            <p>It is plain text, not encryption, and is not implemented, in production, or part of KEA Studio.</p>
+            <a class="text-link" href="tutorial/ktf.html">Read the draft tutorial <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="feature-card">
+            <p class="card-kicker">Encoded-format concept</p>
+            <h3><a href="ke-b64.html">KE-B64 · Base64-encoded KEA</a></h3>
+            <p>A proposed <code>.ke-b64</code> file stores a KEA-like document as Base64 text, marked with <code>[KE-B64]</code> after decoding.</p>
+            <p>Base64 is encoding, not encryption. The format and decoder are not implemented or part of KEA Studio.</p>
+            <a class="text-link" href="tutorial/ke-b64.html">Read the draft tutorial <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <p class="install-alternative">These pages document early ideas only. Their syntax and whether they will be built remain undecided.</p>
       </div>
     </section>
 
@@ -114,30 +149,30 @@
     <section class="section" id="linux-studio">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">A likely direction · still under consideration</p>
+          <p class="eyebrow">Confirmed future direction · details still under consideration</p>
           <h2>KEA Studio for Linux.</h2>
-          <p>A Linux version has a strong chance of being developed, but it is not available yet and is not a confirmed release.</p>
+          <p>A Linux version is planned for the future. It is not available yet, and no release date has been announced.</p>
         </div>
         <div class="card-grid two-up">
           <article class="feature-card">
-            <p class="card-kicker">Possible package</p>
-            <h3>Debian and Ubuntu with a <code>.deb</code></h3>
-            <p>A Debian package is being considered for Debian and Ubuntu. The aim would be for it to work on Ubuntu-based distributions such as Linux Mint and Pop!_OS as well.</p>
-            <p>Compatibility across distributions and versions would need to be tested; an Ubuntu base does not guarantee that every derivative will work unchanged.</p>
+            <p class="card-kicker">Planned package formats</p>
+            <h3><code>.deb</code> and Flatpak</h3>
+            <p>The planned <code>.deb</code> package targets Debian and Ubuntu, including derivatives such as Linux Mint and Pop!_OS etc... A Flatpak package is also planned as an installation option across Linux distributions.</p>
+            <p>Compatibility with specific distributions and versions will need testing; an Ubuntu base does not guarantee that every derivative will work unchanged.</p>
           </article>
           <article class="feature-card">
-            <p class="card-kicker">Still to figure out</p>
-            <h3>Which editions and dependencies?</h3>
+            <p class="card-kicker">Target distributions</p>
+            <h3>Debian, Ubuntu, and Arch Linux</h3>
             <ul>
+              <li>Arch Linux is also a target, along with derivatives such as Manjaro, FurrOS and EndeavourOS etc...</li>
+              <li>Which Debian, Ubuntu, and Arch-based versions should be tested?</li>
               <li>Would the package include both Python and Rust editions?</li>
-              <li>Which Debian and Ubuntu versions should be supported?</li>
               <li>How should updates, dependencies and desktop shortcuts work?</li>
-              <li>Could one package reliably cover Ubuntu-based distributions?</li>
             </ul>
-            <p>There is no package, confirmed compatibility list, or release date yet.</p>
+            <p>There is no package or confirmed compatibility list yet. Support for individual derivatives will depend on testing.</p>
           </article>
         </div>
-        <p class="install-alternative">Linux support is considered likely, but this remains a concept rather than an announced release.</p>
+        <p class="install-alternative">A Linux version is planned, targeting <code>.deb</code>, Flatpak, and Arch Linux. It is not released yet, and compatibility details remain to be confirmed.</p>
       </div>
     </section>
 

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KE-B64 Draft Tutorial — Decode a .ke-b64 File</title>
+  <meta name="description" content="A tutorial for inspecting the sample .ke-b64 file: decode its Base64 text, examine the KEA-like payload, and understand Base64's security limits.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="canonical" href="https://kea.rucc.be/tutorial/ke-b64.html">
+  <link rel="icon" href="../website%20assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../website%20assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../website%20assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../website%20assets/favicon/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KEA">
+  <meta property="og:title" content="KE-B64 Draft Tutorial">
+  <meta property="og:description" content="Decode the sample .ke-b64 file to inspect its KEA-like text. Base64 is not encryption.">
+  <meta property="og:url" content="https://kea.rucc.be/tutorial/ke-b64.html">
+  <meta property="og:image" content="https://kea.rucc.be/website%20assets/icons/kea-icon.png">
+  <meta name="twitter:card" content="summary">
+  <script src="../website%20assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../website%20assets/css/index.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="KEA home"><img src="../website%20assets/icons/kea-icon.png" alt="" width="42" height="42"><span><strong>KEA</strong><small>Keyfront Electronic Aperture</small></span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../keastudio.html">KEA Studio</a><a href="../products.html">Products</a><a href="../about.html">KEA extension</a><a href="../dafuqmeta.html">DAFUQMETA</a><a href="../concepts.html">Concepts</a><a href="keafile.html" aria-current="page">Tutorials</a><a href="../veylora.html">Veylora</a><a href="../qna.html">Q&amp;A</a></nav>
+  </div></header>
+  <main id="main-content">
+    <section class="page-hero page-hero-short"><div class="container tutorial-hero">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Draft concept · subject to change</p>
+      <h1>Inspecting a <code>.ke-b64</code> file.</h1>
+      <p class="hero-lede">This tutorial uses the supplied example to show how Base64 decoding reveals a KEA-like text payload. It does not describe a supported parser or finalized format.</p>
+      <div class="button-row"><a class="button button-primary" href="../ke-b64.html">About the KE-B64 concept <span aria-hidden="true">→</span></a><a class="button button-quiet" href="../comparison.html">Compare data formats</a><a class="button button-quiet" href="../concepts.html">Project concepts</a></div>
+    </div></section>
+    <div class="container tutorial-layout">
+      <aside class="tutorial-nav" aria-label="On this page">
+        <strong>On this page</strong>
+        <a href="#status">Development status</a>
+        <a href="#sample">Encoded sample</a>
+        <a href="#decode">Decode the file</a>
+        <a href="#payload">Read the payload</a>
+        <a href="#encode">Encode text</a>
+        <a href="#limits">Limits and open questions</a>
+      </aside>
+      <article class="tutorial-content markdown-content">
+        <div class="info-note info-note-warm" id="status">
+          <strong>Not implemented, not in production, and not in KEA Studio</strong>
+          <p>KE-B64 is a design concept based on the sample file. The repository does not provide a KE-B64 encoder, decoder, or parser, and the current VS Code extension does not declare the <code>.ke-b64</code> extension.</p>
+        </div>
+
+        <h2 id="sample">1. The encoded sample</h2>
+        <p>The file <code>extensions/test.ke-b64</code> contains a single Base64 string:</p>
+<pre><code class="language-text">W0tFLUI2NF0KX0VOVFJZXwpOYW1lOiAiVGVzdCBGaWxlIiwKRGVzY3JpcHRpb246ICJUaGlzIGlzIGEgdGVzdCBLRS1CNjQgZmlsZSBmb3IgZGVtb25zdHJhdGlvbiBwdXJwb3Nlcy4iLApQdXJwb3NlOiAiLmtlLWI2NCIsCkV4dGVuc2lvbkZvclRoaXNGaWxlOiAiLmtlLWI2NCIKX0VORF8=</code></pre>
+        <p>Base64 characters are text, but the string is not directly readable as the original document. Decode it as UTF-8 to inspect the content.</p>
+
+        <h2 id="decode">2. Decode the file</h2>
+        <p>For example, Python's standard library can decode the sample. This reads the file as ASCII Base64, validates its characters, and converts the decoded bytes to UTF-8 text:</p>
+<pre><code class="language-python">from pathlib import Path
+import base64
+
+encoded = Path("extensions/test.ke-b64").read_text(encoding="ascii").strip()
+decoded = base64.b64decode(encoded, validate=True).decode("utf-8")
+print(decoded)</code></pre>
+        <p>The command is a general Base64 decoding example, not a KE-B64 parser. It does not validate the meaning or syntax of the decoded document.</p>
+
+        <h2 id="payload">3. Read the decoded payload</h2>
+        <p>The sample decodes to:</p>
+<pre><code class="language-text">[KE-B64]
+_ENTRY_
+Name: "Test File",
+Description: "This is a test KE-B64 file for demonstration purposes.",
+Purpose: ".ke-b64",
+ExtensionForThisFile: ".ke-b64"
+_END_</code></pre>
+        <p><code>[KE-B64]</code> is the visible format marker in this example. The entry block resembles KEA, but its exact syntax and compatibility with ordinary KEA are not defined.</p>
+
+        <h2 id="encode">4. Encode text as Base64</h2>
+        <p>To create a Base64 representation, encode UTF-8 bytes and write the resulting ASCII text. This example shows the encoding operation; it does not establish which decoded payloads are valid KE-B64 documents:</p>
+<pre><code class="language-python">import base64
+from pathlib import Path
+
+payload = '[KE-B64]\n_ENTRY_\nName: "Example"\n_END_'
+encoded = base64.b64encode(payload.encode("utf-8")).decode("ascii")
+Path("example.ke-b64").write_text(encoded, encoding="ascii")</code></pre>
+        <p>Whitespace, line wrapping, terminal newlines, and any validation rules for the encoded file have not been specified.</p>
+
+        <h2 id="limits">5. Limits and open questions</h2>
+        <ul>
+          <li>Base64 is reversible encoding, not encryption or access control. Anyone who gets the file can decode it.</li>
+          <li>Base64 usually makes data larger; it is not a compression format.</li>
+          <li>The meaning of <code>[KE-B64]</code>, allowed KEA syntax, and parser behavior still need a specification.</li>
+          <li>It is undecided whether a future tool should validate the payload or support only encode/decode operations.</li>
+        </ul>
+        <p>Until these questions and an implementation exist, treat <code>.ke-b64</code> as an experimental example, not a supported data format.</p>
+
+        <div class="guide-end">
+          <strong>Related concepts</strong>
+          <p>Read about <a href="../ke-b64.html">the KE-B64 concept</a>, compare it with <a href="../keaml.html">KEAML</a> and <a href="../ktf.html">KTF</a>, or return to the <a href="../concepts.html">concepts page</a>.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-main"><a class="brand brand-footer" href="../index.html"><img src="../website%20assets/icons/kea-icon.png" alt="" width="38" height="38"><span><strong>KEA</strong><small>Keyfront Electronic Aperture</small></span></a><p>Draft notes for the proposed KE-B64 format.</p><div class="footer-links"><a href="keafile.html">KEA tutorial</a><a href="keaml.html">KEAML draft tutorial</a><a href="ktf.html">KTF draft tutorial</a><a href="../ke-b64.html">KE-B64 concept</a><a href="../concepts.html">Concepts</a><a href="../sitemap.xhtml">Sitemap</a></div></div><div class="container footer-bottom"><span>© KEA Language project · © 2027 Veylora Group · © 2027 Signabroam</span><span>Made for people who like readable files.</span></div><div class="container footer-infrastructure" aria-label="Domain and hosting providers"><span>Infrastructure</span><a class="footer-provider" href="https://www.ovhcloud.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/ovh.png" alt="" width="30" height="30">Domain registered with OVHcloud</a><a class="footer-provider" href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/cloudflare.webp" alt="" width="30" height="30">DNS &amp; CDN by Cloudflare</a><a class="footer-provider" href="https://pages.github.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/Github.png" alt="" width="30" height="30">Website hosted on GitHub Pages</a></div></footer>
+</body>
+</html>

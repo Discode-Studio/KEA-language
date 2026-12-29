@@ -1,0 +1,62 @@
+KEA PROJECT CUSTOM LICENSE
+
+Copyright (c) 2026-2027 Veylora Group
+Copyright (c) 2026-2027 Signabroam
+
+1. Scope
+
+"Covered Materials" means the original KEA language and its associated data
+formats, their specifications and documentation, and software or source code
+in this repository that implements or supports them. This includes the KEA
+Language VS Code extension in the "vscode" directory and the example format
+files in the "extensions" directory.
+
+This license does not cover third-party components, dependencies, fonts,
+artwork, or other materials that carry their own license or attribution
+notices. Those materials remain subject to their respective terms.
+
+2. Permission
+
+Permission is granted, free of charge, to any person obtaining a copy of the
+Covered Materials, to use, reproduce, modify, create derivative works from,
+publish, distribute, sublicense, and sell copies of the Covered Materials and
+derivative works, in source or binary form, for any purpose, including
+commercial purposes.
+
+3. Conditions
+
+When redistributing the Covered Materials or substantial portions of them:
+
+* Include a copy of this license.
+* Retain the copyright notices and any existing attribution notices.
+* Give reasonable attribution to the KEA Language project and identify
+  https://kea.rucc.be/ as its official website. Attribution may be included in
+  documentation, an about screen, or other materials normally accompanying
+  the distribution.
+* Do not imply that a modified or derivative work is an official KEA release
+  or is endorsed by the copyright holders.
+
+This license does not grant permission to use project names, logos, or other
+trademarks to imply endorsement or official status.
+
+4. Official website and excluded website materials
+
+The official website of the KEA project is:
+
+    https://kea.rucc.be/
+
+This statement permits identifying and linking to the official website only.
+The website itself is not part of the Covered Materials. Its pages, text,
+design, layout, stylesheets, images, icons, and website-specific scripts and
+source code may not be copied, reproduced, mirrored, modified, or redistributed
+under this license. Separate written permission is required for reuse of
+website materials.
+
+5. Disclaimer
+
+THE COVERED MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR CONTRIBUTORS BE LIABLE FOR ANY
+CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION
+WITH THE COVERED MATERIALS OR THEIR USE.

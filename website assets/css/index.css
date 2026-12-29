@@ -440,6 +440,18 @@ pre { overflow-x: auto; margin: 0; tab-size: 4; }
 .markdown-content table { width: 100%; margin: 20px 0; border-collapse: collapse; font-size: 13px; }
 .markdown-content th, .markdown-content td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
 .markdown-content th { background: #f1f6fd; color: var(--navy); }
+.comparison-table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--line); border-radius: 8px; }
+.comparison-table-wrap:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.comparison-table-wrap table { min-width: 1050px; margin: 0; }
+.comparison-table-wrap th { min-width: 145px; }
+.comparison-table-wrap th:first-child { min-width: 120px; }
+.comparison-table-wrap small { color: var(--muted); font-size: 10px; font-weight: 500; }
+.comparison-examples { align-items: stretch; }
+.comparison-example { min-width: 0; }
+.comparison-example pre { overflow-x: auto; margin: 14px 0; border: 1px solid #263a57; border-radius: 7px; padding: 14px; background: #101f36; color: #e7f2ff; font-size: 11px; line-height: 1.75; }
+.comparison-example pre code { display: block; font-family: "Cascadia Code", Consolas, "Courier New", monospace; white-space: pre; }
+.comparison-example .example-note { margin-bottom: 0; color: var(--muted); font-size: 12px; }
+.comparison-example .example-file { display: block; margin-top: 11px; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
 
 @media (max-width: 900px) {
   .header-inner { align-items: flex-start; flex-direction: column; gap: 7px; padding-block: 13px; }
@@ -605,3 +617,9 @@ pre { overflow-x: auto; margin: 0; tab-size: 4; }
 :root[data-theme="dark"] .function-table code { color: #9dc4ff; }
 :root[data-theme="dark"] .guide-end { border-color: #2c3d55; background: #141f30; }
 :root[data-theme="dark"] .markdown-content th { background: #1b2b41; }
+:root[data-theme="dark"] .comparison-table-wrap { border-color: #31425b; }
+:root[data-theme="dark"] .comparison-table-wrap th { color: #e1eaf5; }
+:root[data-theme="dark"] .comparison-table-wrap td { color: #bdc9da; }
+:root[data-theme="dark"] .comparison-table-wrap small { color: #aab9cc; }
+:root[data-theme="dark"] .comparison-example .example-note,
+:root[data-theme="dark"] .comparison-example .example-file { color: #bdc9da; }

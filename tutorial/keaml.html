@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KEAML Draft Tutorial — Configuration Syntax</title>
+  <meta name="description" content="A draft tutorial for the proposed KEAML configuration format. Syntax and implementation are not finalized.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="canonical" href="https://kea.rucc.be/tutorial/keaml.html">
+  <link rel="icon" href="../website%20assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../website%20assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../website%20assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="../website%20assets/favicon/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KEA">
+  <meta property="og:title" content="KEAML Draft Tutorial">
+  <meta property="og:description" content="An early, illustrative syntax sketch for the proposed KEAML configuration format.">
+  <meta property="og:url" content="https://kea.rucc.be/tutorial/keaml.html">
+  <meta property="og:image" content="https://kea.rucc.be/website%20assets/icons/kea-icon.png">
+  <meta name="twitter:card" content="summary">
+  <script src="../website%20assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../website%20assets/css/index.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="KEA home"><img src="../website%20assets/icons/kea-icon.png" alt="" width="42" height="42"><span><strong>KEA</strong><small>Keyfront Electronic Aperture</small></span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../keastudio.html">KEA Studio</a><a href="../products.html">Products</a><a href="../about.html">KEA extension</a><a href="../dafuqmeta.html">DAFUQMETA</a><a href="../concepts.html">Concepts</a><a href="keafile.html" aria-current="page">Tutorials</a><a href="../veylora.html">Veylora</a><a href="../qna.html">Q&amp;A</a></nav>
+  </div></header>
+  <main id="main-content">
+    <section class="page-hero page-hero-short"><div class="container tutorial-hero">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Draft syntax · subject to change</p>
+      <h1>KEAML configuration syntax (draft).</h1>
+      <p class="hero-lede">This page records an early sketch for a TOML-inspired configuration format. It does not describe an available parser or a finalized language.</p>
+      <div class="button-row"><a class="button button-primary" href="../keaml.html">About the KEAML concept <span aria-hidden="true">→</span></a><a class="button button-quiet" href="ktf.html">See the KTF draft</a><a class="button button-quiet" href="../concepts.html">Project concepts</a></div>
+    </div></section>
+    <div class="container tutorial-layout">
+      <aside class="tutorial-nav" aria-label="On this page">
+        <strong>On this page</strong>
+        <a href="#status">Development status</a>
+        <a href="#example">Draft example</a>
+        <a href="#commas">Comma separators</a>
+        <a href="#open-questions">Still undecided</a>
+      </aside>
+      <article class="tutorial-content markdown-content">
+        <div class="info-note info-note-warm" id="status">
+          <strong>Not implemented, not in production, and not in KEA Studio</strong>
+          <p>KEAML is at the design stage. The examples below are proposals for discussion only; there is no working implementation or supported release.</p>
+        </div>
+
+        <h2 id="example">1. Draft example</h2>
+        <p>The current sketch uses a category header followed by key-value settings:</p>
+<pre><code class="language-text">&lt;server: "frontend"&gt;
+host: "0.0.0.0",
+port: 8080,
+enabled: true,
+
+&lt;database: "primary"&gt;
+host: "db.example.test",
+port: 5432</code></pre>
+        <p>One possible interpretation is that <code>&lt;server: "frontend"&gt;</code> opens the <code>server</code> category with the label <code>frontend</code>, and the following settings belong to that section until the next category header. This meaning has not been finalized.</p>
+
+        <h2 id="commas">2. Commas and line breaks</h2>
+        <p>In the current proposal, commas separate settings. The last setting can be written without a trailing comma:</p>
+<pre><code class="language-text">port: 8080
+enabled: true</code></pre>
+        <p>Or it can include one:</p>
+<pre><code class="language-text">port: 8080,
+enabled: true,</code></pre>
+        <p>Line breaks make the file easier to read. Whether commas can also separate multiple settings on one line has not been decided.</p>
+
+        <h2 id="open-questions">3. What is still undecided?</h2>
+        <ul>
+          <li>Whether the header value names a section, identifies an instance, or has another meaning.</li>
+          <li>Whether values are always text or may include typed numbers, booleans, arrays, or other values.</li>
+          <li>How comments, quoted commas, escaping, duplicate keys, and nested categories should work.</li>
+          <li>How closely the syntax should follow TOML and whether any TOML tools could read it.</li>
+        </ul>
+        <p>Until these questions are answered, do not use the draft as a real configuration format or assume compatibility with TOML.</p>
+
+        <div class="guide-end">
+          <strong>Related concepts</strong>
+          <p>Compare the separate <a href="../ktf.html">KTF token-file idea</a> or return to the <a href="../concepts.html">concepts page</a>.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-main"><a class="brand brand-footer" href="../index.html"><img src="../website%20assets/icons/kea-icon.png" alt="" width="38" height="38"><span><strong>KEA</strong><small>Keyfront Electronic Aperture</small></span></a><p>Draft notes for the proposed KEAML format.</p><div class="footer-links"><a href="keafile.html">KEA tutorial</a><a href="ktf.html">KTF draft tutorial</a><a href="../keaml.html">KEAML concept</a><a href="../concepts.html">Concepts</a><a href="../sitemap.xhtml">Sitemap</a></div></div><div class="container footer-bottom"><span>© KEA Language project · © 2027 Veylora Group · © 2027 Signabroam</span><span>Made for people who like readable files.</span></div><div class="container footer-infrastructure" aria-label="Domain and hosting providers"><span>Infrastructure</span><a class="footer-provider" href="https://www.ovhcloud.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/ovh.png" alt="" width="30" height="30">Domain registered with OVHcloud</a><a class="footer-provider" href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/cloudflare.webp" alt="" width="30" height="30">DNS &amp; CDN by Cloudflare</a><a class="footer-provider" href="https://pages.github.com/" target="_blank" rel="noopener noreferrer"><img src="../website%20assets/icons/Github.png" alt="" width="30" height="30">Website hosted on GitHub Pages</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Format Comparison — KEA, JSON, YAML, TOML &amp; More</title>
+  <meta name="description" content="Compare KEA, DAFUQMETA, draft KEAML, KTF and KE-B64, JSON, YAML, TOML, CBOR, XML and other data formats by use case and trade-offs.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="canonical" href="https://kea.rucc.be/comparison.html">
+  <link rel="icon" href="website%20assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="website%20assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="website%20assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="website%20assets/favicon/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KEA">
+  <meta property="og:title" content="Data Format Comparison">
+  <meta property="og:description" content="A practical, use-case-focused comparison of text, configuration, document and binary data formats.">
+  <meta property="og:url" content="https://kea.rucc.be/comparison.html">
+  <meta property="og:image" content="https://kea.rucc.be/website%20assets/icons/kea-icon.png">
+  <meta name="twitter:card" content="summary">
+  <script src="website%20assets/js/theme.js"></script>
+  <link rel="stylesheet" href="website%20assets/css/index.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="KEA home"><img src="website%20assets/icons/kea-icon.png" alt="" width="42" height="42"><span><strong>KEA</strong><small>Keyfront Electronic Aperture</small></span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="keastudio.html">KEA Studio</a><a href="products.html">Products</a><a href="about.html">KEA extension</a><a href="dafuqmeta.html">DAFUQMETA</a><a href="concepts.html">Concepts</a><a href="tutorial/keafile.html">Tutorials</a><a href="veylora.html">Veylora</a><a href="qna.html">Q&amp;A</a></nav>
+  </div></header>
+  <main id="main-content">
+    <section class="page-hero page-hero-short"><div class="container">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Format guide</p>
+      <h1>One job, many data formats.</h1>
+      <p class="hero-lede">A practical comparison of KEA and related project ideas with widely used formats. There is no universal winner: the right choice depends on readability, interoperability, tooling, and what the data needs to do.</p>
+      <div class="button-row"><a class="button button-primary" href="tutorial/keafile.html">Learn KEA syntax <span aria-hidden="true">→</span></a><a class="button button-quiet" href="concepts.html#keaml-ktf">See draft project formats</a></div>
+    </div></section>
+    <section class="section section-tight"><div class="container">
+      <div class="info-note info-note-warm"><strong>Project format status</strong><p>KEA and DAFUQMETA are project formats. KEAML, KTF and KE-B64 are design concepts: none is implemented, in production, or included in KEA Studio. KTF is plain text, and KE-B64's Base64 encoding does not encrypt or protect its contents.</p></div>
+    </div></section>
+    <section class="section"><div class="container markdown-content">
+      <h2>At a glance</h2>
+      <p>The comparison separates text formats from binary serialization and distinguishes established formats from KEA project concepts that are not yet implemented.</p>
+      <div class="comparison-table-wrap" role="region" aria-label="Scrollable data format comparison" tabindex="0">
+        <table class="comparison-table">
+          <thead><tr><th scope="col">Format</th><th scope="col">What it is</th><th scope="col">Often a good fit for</th><th scope="col">Strengths</th><th scope="col">Trade-offs and status</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="tutorial/keafile.html">KEA</a><br><small>Project format</small></th>
+              <td>A text-based structured-data language with its own markers, values, collections, separators, and built-in functions.</td>
+              <td>Readable data files in the KEA project and experimenting with KEA-specific syntax.</td>
+              <td>Designed around readable structure; supports arrays, objects, and extra syntax beyond plain JSON.</td>
+              <td>Custom syntax and a smaller ecosystem. <code>JSON.parse()</code> does not parse complete KEA files. The website demo has a standalone parser; Studio parsers remain closed beta, not public libraries.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="tutorial/dafuqmeta.html">DAFUQMETA</a><br><small>Project format</small></th>
+              <td>A text-based metadata and configuration format with explicit file markers, nested structures, arrays, and free-form text.</td>
+              <td>Metadata and configuration that use the DAFUQMETA syntax.</td>
+              <td>Flexible structure and syntax support in the KEA VS Code extension.</td>
+              <td>Project-specific syntax; parser behavior and compatibility depend on the implementation.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="keaml.html">KEAML</a><br><small>Draft concept</small></th>
+              <td>A proposed TOML-inspired configuration format with category headers and comma-separated settings.</td>
+              <td>A possible future configuration format in the KEA project.</td>
+              <td>The current sketch aims to make grouped settings visually distinct.</td>
+              <td>Syntax and semantics are undecided. It is not implemented, in production, or included in KEA Studio.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="ktf.html">KTF</a><br><small>Draft concept</small></th>
+              <td>A proposed .env-inspired plain-text key-value file: Keyfront Token File.</td>
+              <td>A possible future format for token and environment values; not general-purpose data interchange.</td>
+              <td>The draft uses explicit file and content markers.</td>
+              <td>Not implemented or in KEA Studio; not encrypted. Syntax and dotenv compatibility are undecided.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="ke-b64.html">KE-B64</a><br><small>Draft concept</small></th>
+              <td>A proposed <code>.ke-b64</code> file containing Base64-encoded, KEA-like text marked with <code>[KE-B64]</code> after decoding.</td>
+              <td>Storing a KEA-like document as Base64 text when that representation is specifically wanted.</td>
+              <td>The encoded file can be carried as text and decoded to inspect its marked content.</td>
+              <td>Base64 is not encryption and adds size; the format and decoder are not implemented or included in KEA Studio.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.rfc-editor.org/rfc/rfc8259" target="_blank" rel="noopener noreferrer">JSON</a><br><small>Text · standardized</small></th>
+              <td>A language-independent text format for objects, arrays, strings, numbers, booleans, and null.</td>
+              <td>APIs, data exchange, and storage where broad support matters.</td>
+              <td>Extremely widespread, with built-in support in JavaScript and libraries in many languages.</td>
+              <td>Strict syntax: no comments or trailing commas. It does not define application schemas or custom functions.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://yaml.org/spec/1.2.2/" target="_blank" rel="noopener noreferrer">YAML</a><br><small>Text · standardized</small></th>
+              <td>A human-oriented data serialization language with mappings, sequences, scalar values, and richer constructs.</td>
+              <td>Hand-edited configuration and data workflows whose tools already support YAML.</td>
+              <td>Comments, multiline text, and expressive structures.</td>
+              <td>Indentation and a richer feature set can make files and parser behavior harder to reason about; use safe loading for untrusted input.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://toml.io/en/v1.0.0" target="_blank" rel="noopener noreferrer">TOML</a><br><small>Text · standardized</small></th>
+              <td>A configuration format designed for clear, unambiguous mapping to data structures.</td>
+              <td>Application and tool configuration with sections and typed values.</td>
+              <td>Readable sections, comments, and clearly specified value types.</td>
+              <td>Designed for configuration rather than every kind of document or network message. KEAML is only inspired by it and is not TOML-compatible by default.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.rfc-editor.org/rfc/rfc8949" target="_blank" rel="noopener noreferrer">CBOR</a><br><small>Binary · standardized</small></th>
+              <td>A concise binary representation for structured data.</td>
+              <td>Compact data exchange, constrained environments, or systems that already use CBOR.</td>
+              <td>Machine-friendly binary encoding with extensibility and a defined specification.</td>
+              <td>Not designed to be edited by hand; inspection usually needs a decoder or diagnostic notation.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.w3.org/TR/xml/" target="_blank" rel="noopener noreferrer">XML</a><br><small>Text · standardized</small></th>
+              <td>A markup language for structured documents and data, using elements, attributes, and nested content.</td>
+              <td>Document markup, established integrations, and systems built around XML schemas and tooling.</td>
+              <td>Mature tooling, namespaces, and schema-based validation options.</td>
+              <td>Often more verbose than JSON or TOML; data models do not map one-to-one without conventions.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="install-alternative">On a narrow screen, scroll the comparison table horizontally. KEAML, KTF and KE-B64 entries describe proposals, not available implementations.</p>
+    </div></section>
+    <section class="section section-tint" id="examples"><div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Same data, different syntax</p>
+        <h2>Compare the shape and readability.</h2>
+        <p>Each example represents an app named “KEA demo”, version 1.0, with debug disabled and ports 8080 and 8443. Flat formats use a labeled projection; binary formats are shown as bytes.</p>
+      </div>
+      <div class="card-grid two-up comparison-examples">
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Project format</p><h3><a href="tutorial/keafile.html">KEA</a></h3>
+<pre><code class="language-kea">[keafile]
+
+_ENTRY_
+
+app: {
+    name: "KEA demo",
+    version: "1.0",
+    debug: false,
+    ports: [
+        8080,
+        8443,
+    ],
+}
+
+_END_</code></pre>
+          <p class="example-note">Custom file markers and functions make KEA different from strict JSON. This example uses only the shared data fields.</p>
+        </article>
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Project format</p><h3><a href="tutorial/dafuqmeta.html">DAFUQMETA</a></h3>
+<pre><code class="language-dafuqmeta">_FILE_START_
+
+{
+    App: {
+        Name: "KEA demo";
+        Version: "1.0";
+        Debug: False;
+        Ports: [
+            8080;
+            8443;
+        ];
+    };
+}
+
+_FILE_END_</code></pre>
+          <p class="example-note">Uses its own file markers, capitalized booleans, and semicolon separators.</p>
+        </article>
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Text · standardized</p><h3><a href="https://www.rfc-editor.org/rfc/rfc8259" target="_blank" rel="noopener noreferrer">JSON</a></h3>
+<pre><code class="language-json">{
+  "app": {
+    "name": "KEA demo",
+    "version": "1.0",
+    "debug": false,
+    "ports": [8080, 8443]
+  }
+}</code></pre>
+          <p class="example-note">A common interchange shape, but strict JSON does not allow comments or trailing commas.</p>
+        </article>
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Text · standardized</p><h3><a href="https://yaml.org/spec/1.2.2/" target="_blank" rel="noopener noreferrer">YAML</a></h3>
+<pre><code class="language-yaml">app:
+  name: KEA demo
+  version: "1.0"
+  debug: false
+  ports:
+    - 8080
+    - 8443</code></pre>
+          <p class="example-note">Indentation expresses nesting; the list is written vertically for readability.</p>
+        </article>
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Configuration · standardized</p><h3><a href="https://toml.io/en/v1.0.0" target="_blank" rel="noopener noreferrer">TOML</a></h3>
+<pre><code class="language-toml">[app]
+name = "KEA demo"
+version = "1.0"
+debug = false
+ports = [8080, 8443]</code></pre>
+          <p class="example-note">A section header groups the keys; arrays and primitive types are explicit.</p>
+        </article>
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Text · standardized</p><h3><a href="https://www.w3.org/TR/xml/" target="_blank" rel="noopener noreferrer">XML</a></h3>
+<pre><code class="language-xml">&lt;config&gt;
+  &lt;app&gt;
+    &lt;name&gt;KEA demo&lt;/name&gt;
+    &lt;version&gt;1.0&lt;/version&gt;
+    &lt;debug&gt;false&lt;/debug&gt;
+    &lt;ports&gt;
+      &lt;port&gt;8080&lt;/port&gt;
+      &lt;port&gt;8443&lt;/port&gt;
+    &lt;/ports&gt;
+  &lt;/app&gt;
+&lt;/config&gt;</code></pre>
+          <p class="example-note">The repeated <code>&lt;port&gt;</code> elements are one convention; XML schemas can define stronger typing.</p>
+        </article>
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Binary · standardized</p><h3><a href="https://www.rfc-editor.org/rfc/rfc8949" target="_blank" rel="noopener noreferrer">CBOR</a></h3>
+<pre><code class="language-text">a1 63 61 70 70 a4 64 6e 61 6d 65 68 4b
+45 41 20 64 65 6d 6f 67 76 65 72 73 69
+6f 6e 63 31 2e 30 65 64 65 62 75 67 f4
+65 70 6f 72 74 73 82 19 1f 90 19 20 fb</code></pre>
+          <p class="example-note">52 encoded bytes for the same data. The hex dump is for inspection; CBOR is binary, not a hand-edited text format.</p>
+        </article>
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Draft · not implemented</p><h3><a href="keaml.html">KEAML</a></h3>
+<pre><code class="language-text">&lt;app: "demo"&gt;
+name: "KEA demo",
+version: "1.0",
+debug: false,
+ports: [8080, 8443]</code></pre>
+          <p class="example-note">An illustrative sketch only. The header meaning, array syntax, and value types are not finalized; KEAML is not in production or KEA Studio.</p>
+        </article>
+      </div>
+    </div></section>
+    <section class="section section-tint"><div class="container">
+      <div class="section-heading"><p class="eyebrow">Other useful alternatives</p><h2>Same information, different trade-offs.</h2><p>Some formats need a schema or a flattened representation. The notes below explain where the samples are not a one-to-one match.</p></div>
+      <div class="card-grid two-up comparison-examples">
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Hand-edited JSON-style text</p><h3><a href="https://json5.org/" target="_blank" rel="noopener noreferrer">JSON5</a></h3>
+<pre><code class="language-json5">{
+  // JSON5 conveniences
+  app: {
+    name: 'KEA demo',
+    version: '1.0',
+    debug: false,
+    ports: [8080, 8443],
+  },
+}</code></pre>
+          <p class="example-note">Allows comments, unquoted identifier keys, single-quoted strings, and trailing commas. It needs a JSON5 parser; <code>JSON.parse()</code> does not read this syntax.</p>
+        </article>
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Binary · compact serialization</p><h3><a href="https://msgpack.org/" target="_blank" rel="noopener noreferrer">MessagePack</a></h3>
+<pre><code class="language-text">81 a3 61 70 70 84 a4 6e 61 6d 65 a8 4b
+45 41 20 64 65 6d 6f a7 76 65 72 73 69
+6f 6e a3 31 2e 30 a5 64 65 62 75 67 c2
+a5 70 6f 72 74 73 92 cd 1f 90 cd 20 fb</code></pre>
+          <p class="example-note">52 encoded bytes for the same data. This is a hex view of binary serialization, not the MessagePack source syntax.</p>
+        </article>
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Schema-first · binary serialization</p><h3><a href="https://protobuf.dev/overview/" target="_blank" rel="noopener noreferrer">Protocol Buffers</a></h3>
+          <small class="example-file">Schema · app.proto</small>
+<pre><code class="language-proto">syntax = "proto3";
+
+message App {
+  string name = 1;
+  string version = 2;
+  bool debug = 3;
+  repeated uint32 ports = 4;
+}
+
+message Config {
+  App app = 1;
+}</code></pre>
+          <small class="example-file">Human-readable message · TextProto</small>
+<pre><code class="language-textproto">app {
+  name: "KEA demo"
+  version: "1.0"
+  debug: false
+  ports: 8080
+  ports: 8443
+}</code></pre>
+          <p class="example-note">The schema is required. TextProto is a debugging/text representation; the usual serialized message is binary.</p>
+        </article>
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Simple configuration · dialects vary</p><h3>INI</h3>
+<pre><code class="language-ini">[app]
+name = KEA demo
+version = 1.0
+debug = false
+ports = 8080,8443</code></pre>
+          <p class="example-note">The ports value is a comma-separated convention here, not a standard INI array. INI implementations differ in types, quoting, and list support.</p>
+        </article>
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Flat tabular projection</p><h3><a href="https://www.rfc-editor.org/rfc/rfc4180" target="_blank" rel="noopener noreferrer">CSV</a></h3>
+<pre><code class="language-csv">app.name,app.version,app.debug,app.port
+KEA demo,1.0,false,8080
+KEA demo,1.0,false,8443</code></pre>
+          <p class="example-note">The list becomes two rows and app fields repeat. CSV works well for tables, but this is a projection rather than the original nested object.</p>
+        </article>
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Environment variables</p><h3><code>.env</code></h3>
+<pre><code class="language-text">APP_NAME=KEA demo
+APP_VERSION=1.0
+APP_DEBUG=false
+APP_PORTS=8080,8443</code></pre>
+          <p class="example-note">All entries are conventionally read as strings; the port list is application-specific text rather than a portable array type.</p>
+        </article>
+      </div>
+    </div></section>
+    <section class="section"><div class="container">
+      <div class="section-heading"><p class="eyebrow">Different purpose</p><h2>KTF token-file sketch.</h2><p>KTF is not another way to represent the app object above. It is a proposal for token and environment values, so it gets a separate, purpose-specific example.</p></div>
+      <div class="card-grid two-up comparison-examples">
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Draft · not implemented</p><h3><a href="ktf.html">KTF · Keyfront Token File</a></h3>
+<pre><code class="language-text">@KTF
+&lt;IN&gt;
+API_URL: https://api.example.test/v1
+API_TOKEN: replace-with-your-token
+&lt;OUT&gt;</code></pre>
+          <p class="example-note">Draft syntax only: KTF is not implemented, in production, or included in KEA Studio. It is plain text, not encryption or secure secret storage.</p>
+        </article>
+        <article class="feature-card">
+          <p class="card-kicker">Why it is separate</p>
+          <h3>Not a general data format</h3>
+          <p>KTF's proposed role is closer to a styled <code>.env</code> file than to JSON, YAML, or CBOR. It should not be judged as a replacement for nested application data.</p>
+          <p>Its syntax, parser rules, and compatibility with dotenv tools are still undecided. Do not place real credentials in examples or assume any protection from the file extension.</p>
+        </article>
+      </div>
+    </div></section>
+    <section class="section section-tint"><div class="container">
+      <div class="section-heading"><p class="eyebrow">Encoded representation · draft concept</p><h2>KE-B64: KEA-like text stored as Base64.</h2><p>The example file contains one Base64 string. Decoding it as UTF-8 reveals the <code>[KE-B64]</code> marker and a KEA-like entry block.</p></div>
+      <div class="card-grid two-up comparison-examples">
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Encoded file · <code>.ke-b64</code></p><h3><a href="ke-b64.html">KE-B64</a></h3>
+<pre><code class="language-text">W0tFLUI2NF0KX0VOVFJZXwpOYW1lOiAiVGVzdCBGaWxlIiwKRGVzY3JpcHRpb246ICJUaGlzIGlzIGEgdGVzdCBLRS1CNjQgZmlsZSBmb3IgZGVtb25zdHJhdGlvbiBwdXJwb3Nlcy4iLApQdXJwb3NlOiAiLmtlLWI2NCIsCkV4dGVuc2lvbkZvclRoaXNGaWxlOiAiLmtlLWI2NCIKX0VORF8=</code></pre>
+          <p class="example-note">This is the encoded content of <code>extensions/test.ke-b64</code>; Base64 changes the representation, not the confidentiality of the data.</p>
+        </article>
+        <article class="feature-card comparison-example">
+          <p class="card-kicker">Decoded UTF-8 text</p><h3>KEA-like payload</h3>
+<pre><code class="language-text">[KE-B64]
+_ENTRY_
+Name: "Test File",
+Description: "This is a test KE-B64 file for demonstration purposes.",
+Purpose: ".ke-b64",
+ExtensionForThisFile: ".ke-b64"
+_END_</code></pre>
+          <p class="example-note">The payload resembles KEA but has its own <code>[KE-B64]</code> marker. Parsing rules and compatibility with ordinary KEA remain unspecified.</p>
+        </article>
+      </div>
+      <p class="install-alternative">See the <a href="tutorial/ke-b64.html">KE-B64 draft tutorial</a> for the decode/encode workflow and limitations.</p>
+    </div></section>
+    <section class="section"><div class="container">
+      <div class="section-heading"><p class="eyebrow">A quick way to choose</p><h2>Start with the constraints.</h2></div>
+      <div class="card-grid two-up">
+        <article class="feature-card"><h3>Need broad interoperability?</h3><p>JSON is often a practical default for APIs and structured exchange. Choose YAML or TOML when people need to edit configuration and the target tools support them.</p></article>
+        <article class="feature-card"><h3>Need compact binary data or a schema?</h3><p>Consider CBOR or MessagePack for binary serialization, or Protocol Buffers when you want explicit schemas and generated code.</p></article>
+        <article class="feature-card"><h3>Need documents, not just values?</h3><p>XML can fit document markup and established XML-based systems. CSV fits flat tables, not nested application data.</p></article>
+        <article class="feature-card"><h3>Considering a KEA project format?</h3><p>KEA and DAFUQMETA are project-specific choices. KEAML, KTF and KE-B64 remain design concepts; see the <a href="concepts.html#keaml-ktf">concept notes</a> before treating them as available options.</p></article>
+      </div>
+    </div></section>
+    <section class="section section-tight"><div class="container markdown-content">
+      <h2>Primary references</h2>
+      <ul>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc8259" target="_blank" rel="noopener noreferrer">JSON — RFC 8259</a></li>
+        <li><a href="https://yaml.org/spec/1.2.2/" target="_blank" rel="noopener noreferrer">YAML 1.2.2 specification</a></li>
+        <li><a href="https://toml.io/en/v1.0.0" target="_blank" rel="noopener noreferrer">TOML 1.0.0 specification</a></li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc8949" target="_blank" rel="noopener noreferrer">CBOR — RFC 8949</a></li>
+        <li><a href="https://www.w3.org/TR/xml/" target="_blank" rel="noopener noreferrer">XML 1.0 — W3C Recommendation</a></li>
+        <li><a href="https://json5.org/" target="_blank" rel="noopener noreferrer">JSON5 project</a>, <a href="https://msgpack.org/" target="_blank" rel="noopener noreferrer">MessagePack</a>, and <a href="https://protobuf.dev/overview/" target="_blank" rel="noopener noreferrer">Protocol Buffers overview</a></li>
+        <li><a href="tutorial/parsing.html">KEA parser compatibility and project status</a></li>
+      </ul>
+      <p>Format descriptions summarize typical use cases and trade-offs; performance depends on the data, implementation, and workload. KEAML, KTF and KE-B64 details reflect early proposals and may change.</p>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-main"><a class="brand brand-footer" href="index.html"><img src="website%20assets/icons/kea-icon.png" alt="" width="38" height="38"><span><strong>KEA</strong><small>Keyfront Electronic Aperture</small></span></a><p>A neutral overview of data formats and their trade-offs.</p><div class="footer-links"><a href="concepts.html">Concepts</a><a href="tutorial/keafile.html">KEA tutorial</a><a href="tutorial/parsing.html">Parser compatibility</a><a href="sitemap.xhtml">Sitemap</a><a href="https://github.com/Discode-Studio/KEA-language" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="container footer-bottom"><span>© KEA Language project · © 2027 Veylora Group · © 2027 Signabroam</span><span>Made for people who like readable files.</span></div><div class="container footer-infrastructure" aria-label="Domain and hosting providers"><span>Infrastructure</span><a class="footer-provider" href="https://www.ovhcloud.com/" target="_blank" rel="noopener noreferrer"><img src="website%20assets/icons/ovh.png" alt="" width="30" height="30">Domain registered with OVHcloud</a><a class="footer-provider" href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer"><img src="website%20assets/icons/cloudflare.webp" alt="" width="30" height="30">DNS &amp; CDN by Cloudflare</a><a class="footer-provider" href="https://pages.github.com/" target="_blank" rel="noopener noreferrer"><img src="website%20assets/icons/Github.png" alt="" width="30" height="30">Website hosted on GitHub Pages</a></div></footer>
+</body>
+</html>
